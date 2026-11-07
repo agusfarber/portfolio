@@ -126,7 +126,7 @@
   .about-facts .k{font-size:11px;color:var(--dim-2);letter-spacing:.06em;text-transform:uppercase;}
   .about-facts .v{font-size:13.5px;color:var(--text);font-weight:500;}
 
-  .exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .exp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
   .exp-card{border:1px solid var(--border);background:var(--card);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px;transition:border-color .2s, transform .2s;}
   .exp-card:hover{border-color:var(--violet);transform:translateY(-4px);}
   .exp-date{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim-2);}
@@ -311,12 +311,22 @@
       <div class="exp-grid">
 
         <div class="exp-card">
+          <div class="exp-date mono" data-i18n="exp4_date">OCT 2026 — ACTUALIDAD</div>
+          <div class="edu-head">
+            <div class="edu-logo"><img src="./assets/logos-experiencia/logo-wontechgroup.jpg" alt=""></div>
+            <div><div class="exp-role" data-i18n="exp4_role">Desarrollador Full Stack</div><div class="exp-co">Won Tech Group S.A.</div></div>
+          </div>
+          <div class="exp-loc" data-i18n="exp4_loc">San Francisco, Córdoba · Presencial · Jornada completa</div>
+          <div class="exp-desc" data-i18n="exp4_desc">Desarrollo desde cero y gestión de la página web de la empresa, de punta a punta.</div>
+        </div>
+
+        <div class="exp-card">
           <div class="exp-date mono">DIC 2025 — ABR 2026</div>
           <div class="edu-head">
             <div class="edu-logo"><img src="./assets/logos-experiencia/logo-mcdonalds.jpg" alt=""></div>
             <div><div class="exp-role">General Crew</div><div class="exp-co">McDonald's</div></div>
           </div>
-          <div class="exp-loc" data-i18n="exp3_loc">Idaho Springs, Colorado · Presencial</div>
+          <div class="exp-loc" data-i18n="exp3_loc">Idaho Springs, Colorado · Presencial · Jornada completa</div>
           <div class="exp-desc" data-i18n="exp3_desc">Atención al cliente en un entorno 100% en inglés, dentro de un equipo multicultural — organización, rapidez y resolución bajo presión.</div>
         </div>
 
@@ -326,7 +336,7 @@
             <div class="edu-logo"><img src="./assets/logos-experiencia/logo-diariosports.jpg" alt=""></div>
             <div><div class="exp-role" data-i18n="exp2_role">Desarrollador Full Stack</div><div class="exp-co">DiarioSports</div></div>
           </div>
-          <div class="exp-loc" data-i18n="exp2_loc">San Francisco, Córdoba · En remoto</div>
+          <div class="exp-loc" data-i18n="exp2_loc">San Francisco, Córdoba · En remoto · Profesional independiente</div>
           <div class="exp-desc" data-i18n="exp2_desc">Refactorización y optimización de un sitio en WordPress: nuevas funcionalidades, mejoras de UX/UI y resolución de errores en frontend y backend.</div>
         </div>
 
@@ -336,7 +346,7 @@
             <div class="edu-logo"><img src="./assets/logos-experiencia/logo-tinegocios.jpg" alt=""></div>
             <div><div class="exp-role" data-i18n="exp1_role">Desarrollador Full Stack</div><div class="exp-co">TINegocios</div></div>
           </div>
-          <div class="exp-loc" data-i18n="exp1_loc">México · En remoto</div>
+          <div class="exp-loc" data-i18n="exp1_loc">México · En remoto · Jornada parcial</div>
           <div class="exp-desc" data-i18n="exp1_desc">Desarrollo de apps web y móviles para clientes extranjeros, bajo metodologías ágiles (Scrum/Jira), participando en todo el ciclo: requerimientos, implementación y seguimiento.</div>
         </div>
 
@@ -645,13 +655,17 @@
       exp_eyebrow: "Trayectoria",
       exp_title: "Experiencia",
       exp1_role: "Desarrollador Full Stack",
-      exp1_loc: "México · En remoto",
-      exp2_loc: "San Francisco, Córdoba · En remoto",
+      exp1_loc: "México · En remoto · Jornada parcial",
+      exp2_loc: "San Francisco, Córdoba · En remoto · Profesional independiente",
       exp1_desc: "Desarrollo de apps web y móviles para clientes extranjeros, bajo metodologías ágiles (Scrum/Jira), participando en todo el ciclo: requerimientos, implementación y seguimiento.",
       exp2_role: "Desarrollador Full Stack",
       exp2_desc: "Refactorización y optimización de un sitio en WordPress: nuevas funcionalidades, mejoras de UX/UI y resolución de errores en frontend y backend.",
-      exp3_loc: "Idaho Springs, Colorado · Presencial",
+      exp3_loc: "Idaho Springs, Colorado · Presencial · Jornada completa",
       exp3_desc: "Atención al cliente en un entorno 100% en inglés, dentro de un equipo multicultural — organización, rapidez y resolución bajo presión.",
+      exp4_date: "OCT 2026 — ACTUALIDAD",
+      exp4_role: "Desarrollador Full Stack",
+      exp4_loc: "San Francisco, Córdoba · Presencial · Jornada completa",
+      exp4_desc: "Desarrollo desde cero y gestión de la página web de la empresa, de punta a punta.",
       proj_eyebrow: "Mi trabajo",
       proj_title: "Proyecto destacado",
       carousel_prev: "Imagen anterior",
@@ -740,13 +754,17 @@
       exp_eyebrow: "Career",
       exp_title: "Experience",
       exp1_role: "Full Stack Developer",
-      exp1_loc: "Mexico · Remote",
-      exp2_loc: "San Francisco, Córdoba · Remote",
+      exp1_loc: "Mexico · Remote · Part-time",
+      exp2_loc: "San Francisco, Córdoba · Remote · Self-employed",
       exp1_desc: "Development of web and mobile apps for international clients, under agile methods (Scrum/Jira), taking part in the full cycle: requirements, implementation, and follow-up.",
       exp2_role: "Full Stack Developer",
       exp2_desc: "Refactoring and optimization of a WordPress site: new features, UX/UI improvements, and frontend and backend bug fixes.",
-      exp3_loc: "Idaho Springs, Colorado · On-site",
+      exp3_loc: "Idaho Springs, Colorado · On-site · Full-time",
       exp3_desc: "Customer service in a fully English-speaking environment, within a multicultural team — organization, speed, and problem-solving under pressure.",
+      exp4_date: "OCT 2026 — PRESENT",
+      exp4_role: "Full Stack Developer",
+      exp4_loc: "San Francisco, Córdoba · On-site · Full-time",
+      exp4_desc: "Building and managing the company website from scratch, end to end.",
       proj_eyebrow: "My work",
       proj_title: "Featured project",
       carousel_prev: "Previous image",
