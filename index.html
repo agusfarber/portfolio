@@ -6,244 +6,358 @@
 <title>Agustín Farber — Ingeniero en Sistemas | Desarrollador Full Stack</title>
 <link rel="icon" href="./favicon.png" type="image/png">
 <meta name="description" id="metaDesc" content="Portfolio de Agustín Farber, Ingeniero en Sistemas de Información y desarrollador Full Stack. Proyectos, experiencia y contacto.">
+<meta name="theme-color" content="#0B0A14">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agustin-farber.vercel.app/">
+<meta property="og:title" content="Agustín Farber — Ingeniero en Sistemas | Desarrollador Full Stack">
+<meta property="og:description" content="Portfolio de Agustín Farber, Ingeniero en Sistemas de Información y desarrollador Full Stack. Proyectos, experiencia y contacto.">
+<meta property="og:image" content="https://agustin-farber.vercel.app/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#08080F;
-    --bg-soft:#0D0D18;
-    --card:#121223;
-    --card-2:#161629;
-    --border:#242440;
-    --text:#EEEEF6;
-    --dim:#9797B0;
-    --dim-2:#6E6E88;
-    --violet:#9D7BFF;
-    --cyan:#3FD6F0;
-    --pink:#F4569B;
-    --grad: linear-gradient(90deg, var(--violet), var(--pink));
-    --maxw:1120px;
+    --bg:#0B0A14;--panel:#14121F;--line:#2A2640;
+    --text:#F1EFFA;--dim:#ACA8C2;--dim-2:#8A85A3;
+    --amber:#9D7BFF;--hover:#B59BFF;--blue:#B9A2FF;--coral:#F4569B;
+    --sans:'Figtree',system-ui,sans-serif;--code:var(--sans);
   }
+  :root{color-scheme:dark;--on:#0B0A14;--head:rgba(11,10,20,.82);}
+  :root[data-theme=light]{
+    --bg:#FAF9FE;--panel:#FFFFFF;--line:#DFDAF0;
+    --text:#17132B;--dim:#4C4664;--dim-2:#6A6483;
+    --amber:#5840DC;--hover:#4530B5;--blue:#5840DC;--coral:#CF2673;
+    --on:#FFFFFF;--head:rgba(250,249,254,.85);color-scheme:light;
+  }
+  /* el mapa de CIVORA es de noche en los dos modos */
+  .city svg{--amber:#9D7BFF;--coral:#F4569B;background:#0F0D1A;}
   *{box-sizing:border-box;margin:0;padding:0;}
   html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg);color:var(--text);
-    font-family:'Inter',sans-serif;font-size:16px;line-height:1.65;
-    overflow-x:hidden;
-  }
-  ::selection{background:var(--violet);color:#08080F;}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased;}
+  ::selection{background:var(--amber);color:var(--bg);}
   a{color:inherit;text-decoration:none;}
-  img{max-width:100%;display:block;}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
-  .mono{font-family:'JetBrains Mono',monospace;}
-  h1,h2,h3{font-family:'Sora',sans-serif;}
+  main{overflow-x:clip;}
+  img,svg,canvas{display:block;max-width:100%;}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
+  ul{list-style:none;}
+  strong{font-weight:600;color:var(--text);}
+  :focus-visible{outline:2px solid var(--amber);outline-offset:4px;border-radius:3px;}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px;}
+  section{padding:120px 0;position:relative;}
+  h2{font-size:clamp(34px,4.6vw,60px);font-weight:700;line-height:1.06;letter-spacing:-.035em;text-wrap:balance;margin-bottom:56px;}
+  h3{font-weight:600;line-height:1.25;letter-spacing:-.015em;}
+  .link{color:var(--blue);font-weight:500;font-size:16px;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;transition:text-decoration-color .2s;}
+  .link:hover{text-decoration-color:currentColor;}
+  .stack{font-family:var(--code);font-size:15px;line-height:1.7;color:var(--dim-2);}
+  .stack span{white-space:nowrap;transition:color .2s;}
+  .stack span:not(:last-child)::after{content:',';color:var(--dim-2);margin-right:.2em;}
+  .stack span:hover{color:var(--amber);}
 
-  .glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;opacity:.35;}
+  /* nav */
+  header{position:fixed;inset:0 0 auto;z-index:50;border-bottom:1px solid transparent;transition:background .25s,border-color .25s;}
+  header.scrolled,header.open{background:var(--head);backdrop-filter:blur(12px);border-color:var(--line);}
+  header nav{display:flex;align-items:center;height:72px;gap:32px;}
+  .brand{font-weight:800;font-size:22px;letter-spacing:-.05em;}
+  .brand i{font-style:normal;color:var(--amber);}
+  .navlinks{display:flex;gap:26px;margin-left:auto;font-size:15px;color:var(--dim);}
+  .navlinks a{padding:8px 0;transition:color .2s;white-space:nowrap;}
+  .navlinks a:hover,.navlinks a.on{color:var(--text);}
+  .navlinks a.on{box-shadow:inset 0 -2px var(--amber);}
+  .nav-end{display:flex;align-items:center;gap:16px;}
+  .lang-btn{display:flex;font-size:14px;font-weight:600;color:var(--dim-2);}
+  .lang-btn span{padding:10px 6px;}
+  .lang-btn span{transition:color .35s;}
+  .lang-btn[data-lang=es] [data-set=es],.lang-btn[data-lang=en] [data-set=en]{color:var(--amber);}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:16px;padding:13px 24px;border-radius:10px;white-space:nowrap;transition:background .2s,border-color .2s,color .2s;}
+  .btn-primary{background:var(--amber);color:var(--on);}
+  .btn-primary:hover{background:var(--hover);}
+  .btn-ghost{border:1px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--dim-2);}
+  .btn-s{font-size:14.5px;padding:9px 16px;}
+  .theme{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;color:var(--dim);transition:color .2s;}
+  .theme:hover{color:var(--text);}
+  .theme svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .theme .moon,[data-theme=light] .theme .sun{display:none;}
+  [data-theme=light] .theme .moon{display:block;}
+  ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal;}
+  [data-theme=light] .sk-row img.inv,[data-theme=light] .sk-row img.lit{filter:none;}
+  [data-theme=light] .sk-row img.white{filter:invert(1);}
+  [data-theme=light] .logo,[data-theme=light] .proj{box-shadow:0 0 0 1px var(--line);}
+  .navtoggle{display:none;width:42px;height:42px;font-size:22px;line-height:1;}
 
-  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .2s, border-color .2s;border-bottom:1px solid transparent;}
-  header.scrolled{background:rgba(8,8,15,0.85);backdrop-filter:blur(10px);border-color:var(--border);}
-  nav.wrap{display:flex;align-items:center;justify-content:space-between;height:70px;}
-  .brand{font-family:'Sora',sans-serif;font-weight:800;font-size:20px;letter-spacing:-.06em;line-height:1;}
-  .navlinks{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:100px;padding:6px;}
-  .navlinks a{font-size:13.5px;color:var(--dim);padding:8px 16px;border-radius:100px;transition:color .15s, background .15s;}
-  .navlinks a:hover{color:var(--text);background:rgba(255,255,255,0.05);}
-  .cv-btn{
-    font-size:13.5px;font-weight:600;color:var(--bg);background:var(--grad);
-    padding:10px 20px;border-radius:100px;box-shadow:0 0 24px rgba(157,123,255,.35);
-    transition:transform .15s, box-shadow .15s;
-  }
-  .cv-btn:hover{transform:translateY(-1px);box-shadow:0 0 32px rgba(157,123,255,.5);}
-  .nav-end{display:flex;align-items:center;gap:10px;}
-  .lang-btn{
-    display:inline-flex;align-items:center;gap:2px;border:1px solid var(--border);
-    background:rgba(255,255,255,.03);border-radius:100px;padding:4px;cursor:pointer;
-    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim);
-  }
-  .lang-btn span{padding:6px 10px;border-radius:100px;transition:color .15s, background .15s, font-weight .15s;}
-  .lang-btn[data-lang="es"] [data-set="es"],
-  .lang-btn[data-lang="en"] [data-set="en"]{
-    color:#08080F;background:var(--grad);font-weight:600;
-  }
-  .navtoggle{display:none;background:none;border:1px solid var(--border);color:var(--text);width:38px;height:38px;border-radius:8px;font-size:18px;align-items:center;justify-content:center;}
+  /* fondo vivo */
+  #field{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;}
+  #bar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--amber);transform:scaleX(0);transform-origin:0 50%;z-index:60;}
 
-  #hero{position:relative;padding:168px 0 110px;overflow:hidden;}
-  .glow-hero-1{width:520px;height:520px;background:var(--violet);top:-160px;right:-120px;}
-  .glow-hero-2{width:420px;height:420px;background:var(--pink);bottom:-140px;left:-140px;opacity:.2;}
-  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;}
-  h1.hero-title{font-size:clamp(38px,5.4vw,58px);font-weight:800;line-height:1.08;letter-spacing:-.02em;}
-  .hero-title .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
-  .hero-sub{margin-top:20px;color:var(--dim);font-size:17px;max-width:52ch;}
-  .hero-ctas{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
-  .btn{font-size:14.5px;font-weight:600;padding:14px 26px;border-radius:100px;display:inline-flex;align-items:center;gap:8px;transition:all .15s;}
-  .btn-primary{background:var(--grad);color:#08080F;box-shadow:0 0 28px rgba(157,123,255,.3);}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 36px rgba(157,123,255,.45);}
-  .btn-ghost{border:1px solid var(--border);color:var(--text);background:rgba(255,255,255,.02);}
-  .btn-ghost:hover{border-color:var(--dim-2);background:rgba(255,255,255,.05);}
+  /* hero */
+  #hero{padding:0;min-height:100svh;display:flex;align-items:center;}
+  .hero-grid{width:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding-top:72px;}
+  h1{font-size:clamp(52px,8vw,118px);font-weight:800;line-height:.94;letter-spacing:-.05em;}
+  h1 span{display:block;}
+  h1 .hi{font-size:.3em;font-weight:500;letter-spacing:-.02em;color:var(--dim);margin-bottom:.7em;line-height:1.1;}
+  h1 .l1{transform:translateX(calc(var(--out,0)*-9vw));}
+  h1 .l2{transform:translateX(calc(var(--out,0)*7vw));}
+  .hero-sub{margin-top:32px;color:var(--dim);font-size:19px;max-width:46ch;}
+  .hero-ctas{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap;}
+  .hero-txt{opacity:calc(1 - var(--out,0)*1.1);}
+  .portrait{position:relative;width:100%;aspect-ratio:1.5;max-width:600px;margin-left:auto;display:flex;align-items:center;justify-content:center;}
+  .portrait .ph{width:50%;aspect-ratio:1;border-radius:50%;overflow:hidden;transform:scale(calc(1 - var(--out,0)*.35));opacity:calc(1 - var(--out,0)*1.1);}
+  .portrait img{width:160%;height:auto;max-width:none;margin:0 0 0 -25%;}
+  .js .hero-txt>*,.js .portrait .ph{animation:rise .9s cubic-bezier(.2,.8,.2,1) backwards;}
+  .js .hero-txt>:nth-child(2){animation-delay:.12s}.js .hero-txt>:nth-child(3){animation-delay:.22s}
+  @keyframes rise{from{opacity:0;transform:translateY(36px)}}
 
-  .hero-photo-wrap{position:relative;display:flex;justify-content:center;}
-  .hero-photo{
-    width:280px;height:280px;border-radius:50%;position:relative;
-    background:linear-gradient(160deg, var(--card-2), var(--bg-soft));
-    border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
-    box-shadow:0 0 0 1px rgba(255,255,255,.02), 0 30px 80px -20px rgba(157,123,255,.35);
-  }
-  .hero-photo::before{
-    content:'';position:absolute;inset:-3px;border-radius:50%;padding:3px;z-index:2;pointer-events:none;
-    background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite:xor;mask-composite:exclude;opacity:.7;
-  }
-  .hero-photo{overflow:hidden;}
-  .hero-photo img{
-    position:absolute;z-index:1;width:164%;max-width:none;height:auto;
-    left:-28.72%;top:-60.05%;border-radius:0;
-  }
+  /* encabezado de sección: título + lugar donde se arma la figura */
+  .head{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:center;margin-bottom:64px;min-height:280px;}
+  .head h2{margin:0;}
+  .shape{width:280px;height:280px;}
+  .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em;}
+  .w>span{display:inline-block;}
+  .js .split .w>span{transform:translateY(115%);transition:transform .8s calc(var(--i)*70ms) cubic-bezier(.2,.8,.2,1);}
+  .js .split.in .w>span{transform:none;}
+  .js .rd{opacity:calc(.22 + .78*var(--o,0));}
+  .js [data-p]{opacity:var(--p,0);transform:translate3d(calc((1 - var(--p,0))*var(--dx,0px)),calc((1 - var(--p,0))*var(--dy,0px)),0) scale(calc(1 - (1 - var(--p,0))*var(--ds,0)));}
 
-  section{padding:110px 0;position:relative;}
-  .eyebrow{
-    display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--violet);margin-bottom:14px;
-  }
-  .sec-ico{
-    width:46px;height:46px;margin:0 auto 16px;border-radius:14px;
-    border:1px solid rgba(157,123,255,.35);background:rgba(157,123,255,.1);
-    display:flex;align-items:center;justify-content:center;color:var(--violet);
-  }
-  .sec-ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;}
-  .sec-title{font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.015em;}
-  .sec-head{text-align:center;max-width:600px;margin:0 auto 60px;}
-  .sec-head p{color:var(--dim);margin-top:14px;font-size:15.5px;}
+  /* sobre mí */
+  .about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:96px;align-items:start;}
+  .about-txt p{color:var(--dim);max-width:60ch;}
+  .about-txt p+p{margin-top:18px;}
+  .about-txt{font-size:clamp(20px,2vw,26px);line-height:1.5;letter-spacing:-.01em;}
+  .about-txt p{color:var(--text)!important;max-width:38ch!important;}
+  .about-txt p+p{margin-top:1em!important;}
+  .facts{position:sticky;top:110px;border-top:1px solid var(--line);}
+  .facts li{padding:18px 0;border-bottom:1px solid var(--line);}
+  .facts .k{display:block;color:var(--dim-2);font-size:15px;}
+  .facts .v{font-weight:600;font-size:18px;}
 
-  .about{max-width:680px;margin:0 auto;text-align:center;}
-  .about .sec-title{margin-bottom:8px;}
-  .about p{color:var(--dim);font-size:16px;margin-top:16px;}
-  .about p strong{color:var(--text);font-weight:600;}
-  .about-facts{
-    display:flex;flex-wrap:wrap;justify-content:center;gap:22px 36px;
-    list-style:none;margin:36px 0 0;padding:0;
-  }
-  .about-facts li{display:flex;flex-direction:column;gap:4px;min-width:120px;}
-  .about-facts .k{font-size:11px;color:var(--dim-2);letter-spacing:.06em;text-transform:uppercase;}
-  .about-facts .v{font-size:13.5px;color:var(--text);font-weight:500;}
+  /* experiencia: grafo de ramas */
+  .log{position:relative;}
+  .log>svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;}
+  .log path{fill:none;stroke-width:2;stroke-linecap:round;}
+  .log .base{stroke:var(--line);}
+  .log circle{fill:var(--bg);stroke-width:2.5;transition:fill .4s;}
+  .log circle.on{fill:currentColor;}
+  .job{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:12px 48px;padding:0 0 64px 92px;}
+  .job:last-child{padding-bottom:8px;}
+  .job-h{display:flex;gap:18px;align-items:flex-start;}
+  .logo{width:48px;height:48px;flex:none;border-radius:10px;background:#fff;padding:4px;object-fit:contain;}
+  .job h3,.edu h3{font-size:21px;}
+  .co{color:var(--amber);font-weight:500;}
+  .meta{color:var(--dim-2);font-size:15px;}
+  .date{font-size:15px;color:var(--dim);margin-top:6px;}
+  .job-d p{color:var(--dim);margin-bottom:14px;max-width:62ch;}
 
-  .exp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
-  .exp-card{border:1px solid var(--border);background:var(--card);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px;transition:border-color .2s, transform .2s;}
-  .exp-card:hover{border-color:var(--violet);transform:translateY(-4px);}
-  .exp-date{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim-2);}
-  .exp-role{font-family:'Sora',sans-serif;font-weight:700;font-size:18px;line-height:1.3;}
-  .exp-co{font-size:13.5px;font-weight:600;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
-  .exp-loc{font-size:12.5px;color:var(--dim-2);}
-  .exp-desc{color:var(--dim);font-size:14px;}
-  .block-title{font-family:'Sora',sans-serif;font-size:22px;font-weight:700;text-align:center;margin:72px 0 28px;}
-  .block-head{margin:72px 0 28px;text-align:center;}
-  .block-head .sec-ico{margin-bottom:12px;}
-  .block-head .block-title{margin:0;}
-  .edu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
-  .edu-head{display:flex;align-items:center;gap:14px;}
-  .edu-logo{width:52px;height:52px;flex-shrink:0;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;padding:5px;overflow:hidden;}
-  .edu-logo img{width:100%;height:100%;object-fit:contain;}
-  .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
-  .cert-card{border:1px solid var(--border);background:var(--card);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px;}
-  .cert-card .exp-role{font-size:15px;}
-  .cert-card .edu-logo{width:40px;height:40px;border-radius:10px;}
-  .cert-link{
-    margin-top:auto;align-self:flex-start;width:fit-content;font-size:13px;color:var(--cyan);
-    border-bottom:1px solid transparent;transition:border-color .15s;
-  }
-  .cert-link:hover{border-color:var(--cyan);}
+  .edu-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px;margin-top:120px;}
+  #formacion{scroll-margin-top:120px;}
+  .edu-wrap h2{font-size:clamp(28px,3vw,38px);margin-bottom:28px;}
+  .edu{display:flex;gap:18px;padding:22px 0;border-top:1px solid var(--line);}
+  .edu h3{font-size:18px;}
+  .edu .link{display:inline-block;margin-top:6px;}
 
-  .feat-card{border:1px solid var(--border);background:linear-gradient(180deg, var(--card), var(--bg-soft));border-radius:24px;overflow:hidden;}
-  .feat-media{aspect-ratio:16/9;background:var(--card-2);border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
-  .carousel-track{height:100%;}
-  .carousel-slide{position:absolute;inset:0;opacity:0;transition:opacity .35s ease;pointer-events:none;}
+  /* proyectos */
+  .feat-top{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px 48px;align-items:end;margin-bottom:36px;}
+  .feat-top h3{font-size:clamp(26px,3vw,38px);letter-spacing:-.03em;}
+  .feat-top .meta{margin-top:10px;}
+  .feat-top p{color:var(--dim);}
+  .city{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0F0D1A;}
+  .city svg{width:100%;height:auto;}
+  .city-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line);background:var(--panel);}
+  .city-bar output{font-size:16px;color:var(--dim);margin-right:auto;}
+  .city-bar button:disabled{opacity:.45;cursor:default;}
+  .street{stroke:#1F1B30;stroke-width:9;}
+  .lamp{cursor:pointer;}
+  .lamp .hit{fill:transparent;}
+  .lamp .halo{fill:var(--amber);opacity:.14;transition:opacity .3s;}
+  .lamp .bulb{fill:var(--amber);opacity:.75;transition:fill .3s,opacity .3s;}
+  .lamp:hover .halo{opacity:.35;}
+  .lamp.bad .halo{fill:var(--coral);opacity:.3;animation:ping 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center;}
+  .lamp.bad .bulb{fill:var(--coral);opacity:1;}
+  .lamp.fixed .halo{opacity:.45;}.lamp.fixed .bulb{opacity:1;}
+  @keyframes ping{0%{transform:scale(.5);opacity:.6}100%{transform:scale(1.7);opacity:0}}
+  .route{fill:none;stroke:#F1EFFA;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;pointer-events:none;}
+  .depot{fill:#F1EFFA;}.truck{fill:#fff;stroke:var(--amber);stroke-width:5;pointer-events:none;}
+  .city-note{color:var(--dim-2);font-size:15px;margin-top:12px;}
+  .feat-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;margin-top:48px;align-items:start;}
+  .feat-body li{color:var(--dim);padding:14px 0;border-top:1px solid var(--line);}
+  .feat-body li:first-child{border:0;padding-top:0;}
+  .shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .6s cubic-bezier(.2,.7,.2,1);}
+  .carousel{position:relative;aspect-ratio:16/10;margin-bottom:20px;}
+  .carousel-slide{position:absolute;inset:0;opacity:0;transition:opacity .35s;pointer-events:none;}
   .carousel-slide.is-active{opacity:1;pointer-events:auto;}
-  .carousel-slide img{width:100%;height:100%;object-fit:cover;object-position:center top;}
-  .carousel-btn{
-    position:absolute;top:50%;transform:translateY(-50%);z-index:2;
-    width:40px;height:40px;border-radius:50%;border:1px solid var(--border);
-    background:rgba(8,8,15,.72);color:var(--text);font-size:22px;line-height:1;
-    display:flex;align-items:center;justify-content:center;cursor:pointer;
-    backdrop-filter:blur(8px);transition:background .15s, border-color .15s;
+  .carousel .carousel-slide img{object-position:center;}
+  .carousel-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:42px;height:42px;border-radius:10px;background:rgba(11,10,20,.85);color:#fff;font-size:22px;}
+  .carousel-btn.prev{left:12px}.carousel-btn.next{right:12px}
+  .carousel-dots{position:absolute;bottom:12px;left:0;right:0;z-index:2;display:flex;justify-content:center;gap:8px;}
+  .carousel-dots button{width:10px;height:10px;border-radius:50%;background:rgba(233,237,243,.4);}
+  .carousel-dots .is-active{background:var(--amber);}
+  .is-single .carousel-btn,.is-single .carousel-dots{display:none;}
+  .stackp{margin-top:120px;}
+  .proj{position:sticky;top:calc(104px + var(--n)*18px);margin-bottom:40px;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:420px;transform:scale(calc(1 - var(--k,0)*.05));transform-origin:50% 0;}
+  .proj .shot{border:0;border-radius:0;height:100%;}
+  .proj:hover .shot img{transform:scale(1.04);}
+  .proj .pi{padding:44px;display:flex;flex-direction:column;justify-content:center;}
+  .proj h3{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em;}
+  .proj .meta{margin:6px 0 18px;}
+  .proj p.d{color:var(--dim);margin-bottom:16px;}
+  .proj .link{margin-top:20px;align-self:flex-start;}
+
+  /* skills */
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 44px;}
+  .filters button{font-size:16px;color:var(--dim);border:1px solid var(--line);border-radius:10px;padding:9px 16px;transition:.2s;}
+  .filters button:hover{color:var(--text);border-color:var(--dim-2);}
+  .filters [aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:var(--on);font-weight:600;}
+  .sk-row{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px 32px;padding:26px 0;border-top:1px solid var(--line);}
+  .sk-row h3{font-size:17px;padding-top:4px;}
+  .sk-row ul{display:flex;flex-wrap:wrap;gap:18px 30px;}
+  .sk-row li{display:flex;align-items:center;gap:11px;font-size:16.5px;transition:opacity .3s,filter .3s;}
+  .sk-row img{width:27px;height:27px;object-fit:contain;}
+  .sk-row img.inv{filter:invert(1) hue-rotate(180deg);}
+  .sk-row img.lit{filter:brightness(1.9);}
+  .js .sk-row li{transition:opacity .5s calc(var(--i,0)*35ms),transform .6s calc(var(--i,0)*35ms) cubic-bezier(.2,.8,.2,1),filter .3s;}
+  .js .sk-row:not(.in) li{opacity:0;transform:translateY(26px) scale(.8);}
+  .js .sk-row.done li{transition-delay:0s;}
+  .sk-row li.off{opacity:.18;filter:grayscale(1);}
+
+  /* contacto */
+  #contact{padding-bottom:88px;}
+  #contact .head{margin-bottom:8px;}
+  #contact p{color:var(--dim);max-width:52ch;}
+  .mail{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin:44px 0 48px;}
+  .mail a{font-size:clamp(21px,5vw,68px);font-weight:800;letter-spacing:-.04em;line-height:1.15;color:var(--amber);overflow-wrap:anywhere;}
+  .mail a:hover{color:var(--hover);}
+  .contact-links{display:flex;flex-wrap:wrap;gap:20px 56px;}
+  .contact-links .k{display:block;color:var(--dim-2);font-size:15px;}
+  footer{background:var(--bg);border-top:1px solid var(--line);padding:28px 0;color:var(--dim-2);font-size:15px;}
+  .footer-row{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;}
+
+  @media (max-width:980px){
+    .navtoggle{display:block;}
+    .nav-end{margin-left:auto;}
+    .navlinks{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;padding:8px 32px 20px;background:var(--bg);border-bottom:1px solid var(--line);font-size:18px;}
+    header.open .navlinks{display:flex;}
+    .navlinks a{padding:12px 0;}
+    .navlinks a.on{box-shadow:none;color:var(--amber);}
+    .about-grid,.edu-wrap,.feat-top,.feat-body,.job{grid-template-columns:minmax(0,1fr);}
+    .about-grid,.edu-wrap{gap:48px;}
+    .facts{position:static;}
+    .head{grid-template-columns:minmax(0,1fr) 180px;min-height:180px;}.shape{width:180px;height:180px;}
+    .proj{position:relative;top:0;grid-template-columns:minmax(0,1fr);transform:none;}
+    .proj .shot{height:auto;aspect-ratio:16/10;}
   }
-  .carousel-btn:hover{background:rgba(18,18,35,.9);border-color:var(--violet);}
-  .carousel-btn.prev{left:14px;}
-  .carousel-btn.next{right:14px;}
-  .carousel-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:2;display:flex;gap:8px;}
-  .carousel-dots button{
-    width:8px;height:8px;padding:0;border:0;border-radius:50%;cursor:pointer;
-    background:rgba(238,238,246,.35);transition:background .15s, transform .15s;
+  @media (max-width:700px){
+    body{font-size:16px;}
+    .wrap{padding:0 20px;}
+    section{padding:80px 0;}
+    h2{margin-bottom:36px;}
+    header nav{gap:12px;}
+    .nav-end{gap:8px;}
+    .navlinks{padding:8px 20px 20px;}
+    .hero-grid{grid-template-columns:minmax(0,1fr);gap:0;padding-top:84px;padding-bottom:56px;}
+    .portrait{order:-1;max-width:330px;margin:0 auto 20px;}
+    .head{grid-template-columns:minmax(0,1fr) 104px;gap:12px;min-height:104px;margin-bottom:36px;}.shape{width:104px;height:104px;}
+    .proj .pi{padding:24px;}.stackp{margin-top:72px;}.proj{margin-bottom:24px;}
+    .about-txt{font-size:19px;}
+    .hero-sub{font-size:17px;margin-top:20px;}
+    .hero-ctas{margin-top:28px;}
+    .job{padding:0 0 52px 52px;}
+    .edu-wrap{margin-top:80px;}
+    .sk-row{grid-template-columns:minmax(0,1fr);}
+    .sk-row ul{gap:16px 24px;}
   }
-  .carousel-dots button.is-active{background:var(--violet);transform:scale(1.2);}
-  .carousel.is-single .carousel-btn,
-  .carousel.is-single .carousel-dots{display:none;}
-  .feat-body{padding:44px;}
-  .feat-tag{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase;}
-  .feat-title{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(24px,3vw,32px);margin-top:10px;}
-  .feat-body p{color:var(--dim);margin-top:16px;font-size:15.5px;}
-  .feat-body ul{margin-top:16px;padding-left:20px;color:var(--dim);display:flex;flex-direction:column;gap:8px;font-size:14.5px;}
-  .feat-body ul li strong{color:var(--text);}
-  .feat-icons{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap;}
-
-  .proj-grid{display:grid;grid-template-columns:1fr;gap:22px;margin-top:22px;}
-  .proj-card{border:1px solid var(--border);background:var(--card);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1fr 1.1fr;}
-  .proj-media{background:var(--card-2);display:flex;align-items:center;justify-content:center;min-height:220px;overflow:hidden;}
-  .proj-media img{width:100%;height:100%;object-fit:cover;min-height:220px;}
-  .proj-media .ph{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--dim-2);text-align:center;padding:0 20px;}
-  .proj-info{padding:32px;display:flex;flex-direction:column;gap:12px;justify-content:center;}
-  .proj-tag{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--pink);text-transform:uppercase;letter-spacing:.06em;}
-  .proj-title{font-family:'Sora',sans-serif;font-weight:700;font-size:20px;}
-  .proj-desc{color:var(--dim);font-size:14.5px;}
-  .proj-stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
-  .chip{font-family:'JetBrains Mono',monospace;font-size:11px;border:1px solid var(--border);color:var(--dim);padding:5px 10px;border-radius:100px;}
-  .proj-links{display:flex;gap:16px;margin-top:6px;}
-  .proj-links a{font-size:13px;color:var(--cyan);border-bottom:1px solid transparent;transition:border-color .15s;}
-  .proj-links a:hover{border-color:var(--cyan);}
-
-  .skills-block{margin-bottom:44px;}
-  .skills-block:last-child{margin-bottom:0;}
-  .skills-block h3{font-size:14px;color:var(--text);text-align:center;font-weight:600;}
-  .skills-block .sub{text-align:center;color:var(--dim-2);font-size:13px;margin-top:4px;margin-bottom:26px;}
-  .icon-row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;}
-  .icon-item{display:flex;flex-direction:column;align-items:center;gap:8px;width:78px;}
-  .icon-box{width:52px;height:52px;border-radius:14px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;padding:11px;transition:border-color .15s, transform .15s;}
-  .icon-item:hover .icon-box{border-color:var(--violet);transform:translateY(-3px);}
-  .icon-box img{width:100%;height:100%;object-fit:contain;}
-  .icon-item span{font-size:11px;color:var(--dim);text-align:center;}
-
-  #contact{text-align:center;}
-  .contact-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:38px;}
-  .contact-card{
-    border:1px solid var(--border);background:var(--card);border-radius:16px;padding:18px 26px;
-    display:flex;align-items:center;gap:12px;min-width:220px;justify-content:flex-start;transition:border-color .15s, transform .15s;
+  /* escala compacta (computadora y tablet) */
+  @media (min-width:701px){
+    body{font-size:13.5px;line-height:1.55;}
+    .wrap{max-width:929px;}
+    section{padding:62px 0;}
+    header nav{height:51.5px;gap:20.5px;}
+    .navlinks{font-size:13px;gap:19px;top:51.5px;}
+    .brand{font-size:16.5px;}
+    .btn{font-size:13px;padding:8.5px 16.5px;}
+    .btn-s{font-size:13px;padding:6px 11px;}
+    h1{font-size:clamp(40.5px,5.28vw,70.5px);}
+    h1 .hi{font-size:.32em;margin-bottom:.55em;}
+    #hero{min-height:min(80svh,680px);}
+    .hero-grid{padding-top:51.5px;}
+    .hero-sub{font-size:14.5px;margin-top:19px;}
+    .hero-ctas{margin-top:22.5px;gap:10.5px;}
+    .portrait{max-width:395.5px;}
+    h2{font-size:clamp(24.5px,2.90vw,37px);}
+    .head{grid-template-columns:minmax(0,1fr) 146px;min-height:146px;margin-bottom:27.5px;}
+    .shape{width:146px;height:146px;}
+    .about-grid{gap:55px;}
+    .about-txt{font-size:16px;}
+    .about-txt p{max-width:48ch!important;}
+    .facts li{padding:10.5px 0;}
+    .facts .k,.meta,.date,.stack,.city-note,footer,.contact-links .k{font-size:13px;}
+    .facts .v{font-size:13.5px;}
+    .link{font-size:13px;}
+    .logo{width:34.5px;height:34.5px;}
+    .job-h,.edu{gap:12px;}
+    .job{padding:0 0 31px 65.5px;gap:7px 34.5px;}
+    .job h3{font-size:15.5px;}
+    .job-d p{margin-bottom:7px;}
+    .edu-wrap{margin-top:55px;gap:48px;}
+    .edu-wrap h2{font-size:23px;margin-bottom:14px;}
+    .edu{padding:12px 0;}
+    .edu h3{font-size:14px;}
+    .edu .link{margin-top:2.5px;}
+    #formacion{scroll-margin-top:72px;}
+    .feat-top{margin-bottom:19px;}
+    .feat-top h3{font-size:23px;}
+    .city-bar{padding:8.5px 12px;}
+    .city-bar output{font-size:13px;}
+    .feat-body{margin-top:26px;gap:34.5px;}
+    .feat-body li{padding:8.5px 0;}
+    .stackp{margin-top:55px;}
+    .proj{min-height:258px;margin-bottom:24px;}
+    .proj .pi{padding:24px 27.5px;}
+    .proj h3{font-size:19.5px;}
+    .proj .meta{margin:3.5px 0 10.5px;}
+    .proj p.d{font-size:13px;margin-bottom:8.5px;}
+    .proj .link{margin-top:10.5px;}
+    .filters{margin-bottom:22.5px;gap:7px;}
+    .filters button{font-size:13px;padding:6px 11px;}
+    .sk-row{grid-template-columns:163.5px minmax(0,1fr);padding:14px 0;}
+    .sk-row h3{font-size:13px;padding-top:1.5px;}
+    .sk-row ul{gap:10.5px 20.5px;}
+    .sk-row li{font-size:13px;gap:7px;}
+    .sk-row img{width:19px;height:19px;}
+    .mail{margin:22.5px 0 26px;}
+    .mail a{font-size:clamp(23px,3.17vw,40.5px);}
+    #contact{padding-bottom:48px;}
+    footer{padding:17px 0;}
   }
-  .contact-card:hover{border-color:var(--violet);transform:translateY(-2px);}
-  .contact-card .ico{width:36px;height:36px;border-radius:10px;background:var(--card-2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
-  .contact-card .txt{text-align:left;}
-  .contact-card .k{font-size:11px;color:var(--dim-2);text-transform:uppercase;letter-spacing:.04em;}
-  .contact-card .v{font-size:13.5px;font-weight:600;color:var(--text);}
-
-  footer{padding:40px 0 60px;text-align:center;}
-  .footer-row{color:var(--dim-2);font-size:12.5px;display:flex;flex-direction:column;gap:4px;}
-
-  @media (max-width:900px){
-    .navlinks{display:none;}
-    .navtoggle{display:flex;}
-    .hero-grid{grid-template-columns:1fr;}
-    .hero-photo-wrap{order:-1;}
-    .exp-grid,.edu-grid,.cert-grid{grid-template-columns:1fr;}
-    .proj-card{grid-template-columns:1fr;}
-    .proj-media{min-height:180px;}
+  @media (min-width:981px){.proj{top:calc(70px + var(--n)*14px);}}
+  @media (max-width:980px) and (min-width:701px){.about-grid,.edu-wrap{gap:36px;}.proj .shot{aspect-ratio:2/1;}}
+  @media (max-width:700px){
+    section{padding:60px 0;}
+    h1{font-size:46px;}
+    .portrait{max-width:280px;}
+    .hero-sub{font-size:16px;}
+    .about-txt{font-size:17px;}
+    .logo{width:42px;height:42px;}
+    .job{padding-bottom:40px;}
+    .job h3{font-size:19px;}
+    .feat-top h3{font-size:24px;}
+    .sk-row{padding:20px 0;}
   }
-  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} }
-  :focus-visible{outline:2px solid var(--violet);outline-offset:3px;}
+  @media (max-width:350px){.nav-end{gap:2px;}header nav{gap:6px;}.cv-btn{padding:9px 11px;}}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation:none!important;transition:none!important;}
+  }
 </style>
 </head>
 <body>
-
+<canvas id="field" aria-hidden="true"></canvas>
+<div id="bar" aria-hidden="true"></div>
 <header id="siteHeader">
   <nav class="wrap">
     <a class="brand" href="#hero" data-i18n-aria="brand_aria" aria-label="Inicio">AF</a>
-    <div class="navlinks">
+    <div class="navlinks" id="navLinks">
       <a href="#about" data-i18n="nav_about">Sobre mí</a>
       <a href="#experience" data-i18n="nav_experience">Experiencia</a>
       <a href="#formacion" data-i18n="nav_edu">Formación</a>
@@ -252,167 +366,89 @@
       <a href="#contact" data-i18n="nav_contact">Contacto</a>
     </div>
     <div class="nav-end">
-      <button class="lang-btn" id="langToggle" type="button" data-lang="es" data-i18n-aria="lang_aria" aria-label="Cambiar idioma">
-        <span data-set="es">ES</span>
-        <span data-set="en">EN</span>
-      </button>
-      <a class="cv-btn" href="./assets/cv/CV_ES-Agustin_Farber.pdf" download="CV_Agustin_Farber.pdf" data-i18n="cv_btn">Currículum ↓</a>
-      <button class="navtoggle" id="navToggle" data-i18n-aria="menu_aria" aria-label="Abrir menú">≡</button>
+      <button class="lang-btn" id="langToggle" type="button" data-lang="es" data-i18n-aria="lang_aria" aria-label="Cambiar idioma"><span data-set="es">ES</span><span data-set="en">EN</span></button>
+      <button class="theme" id="theme" type="button" aria-pressed="false" data-i18n-aria="theme_aria" aria-label="Modo claro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></svg></button>
+      <a class="btn btn-primary btn-s cv-btn" href="./assets/cv/CV_ES-Agustin_Farber.pdf" target="_blank" rel="noopener" data-i18n="cv_btn">Currículum ↗</a>
+      <button class="navtoggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" data-i18n-aria="menu_aria" aria-label="Abrir menú">≡</button>
     </div>
   </nav>
 </header>
 
 <main>
-
   <section id="hero">
-    <div class="glow glow-hero-1"></div>
-    <div class="glow glow-hero-2"></div>
     <div class="wrap hero-grid">
-      <div>
-        <h1 class="hero-title" data-i18n-html="hero_title">Hola, soy<br><span class="grad-text">Agustín Farber</span>.</h1>
+      <div class="hero-txt">
+        <h1 data-i18n-html="hero_title"><span class="hi">Hola, soy</span> <span class="l1">Agustín</span> <span class="l2">Farber</span></h1>
         <p class="hero-sub" data-i18n="hero_sub">Ingeniero en Sistemas de Información y Desarrollador Full Stack. Construyo productos web y móviles de punta a punta, desde la arquitectura hasta la experiencia final del usuario.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#projects" data-i18n="cta_projects">Ver proyectos</a>
           <a class="btn btn-ghost" href="#contact" data-i18n="cta_talk">Hablemos</a>
         </div>
       </div>
-      <div class="hero-photo-wrap">
-        <div class="hero-photo">
-          <img src="./assets/img/foto-perfil.jpg" alt="Agustín Farber, de abrigo negro y gorro, mirando hacia arriba en una calle de la ciudad">
-        </div>
-      </div>
+      <div class="portrait" data-shape="braces"><div class="ph"><img src="./assets/img/foto-perfil.webp" width="960" height="1200" data-i18n-alt="photo_alt" alt=""></div></div>
     </div>
   </section>
 
   <section id="about">
-    <div class="wrap about">
-      <div class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.25"/><path d="M5.5 19.25c.9-3.15 3.35-4.9 6.5-4.9s5.6 1.75 6.5 4.9"/></svg></div>
-      <span class="eyebrow" data-i18n="about_eyebrow">Sobre mí</span>
-      <h2 class="sec-title" data-i18n="about_title">Construyendo software con foco en resultados reales</h2>
-      <p data-i18n-html="about_p1">Soy desarrollador <strong>Full Stack</strong> con más de 2 años de experiencia en desarrollo de software, combinando experiencia profesional y proyectos propios. Desarrollo aplicaciones web y móviles, incluyendo apps que controlan hardware por <strong>Bluetooth</strong>. Trabajé en remoto para una empresa de México, desarrollando para clientes de distintos países y participando en todo el ciclo de desarrollo.</p>
-      <p data-i18n-html="about_p2">Me adapto rápido a nuevos stacks, trabajo con metodologías ágiles y priorizo un código mantenible. Soy <strong>Ingeniero en Sistemas de Información</strong> por la UTN, lo que me da una mirada más amplia sobre procesos y arquitectura, además del código.</p>
-      <p data-i18n="about_p3">Busco seguir creciendo dentro de un equipo de desarrollo donde pueda aportar mi experiencia y asumir nuevos desafíos técnicos.</p>
-      <ul class="about-facts">
-        <li><span class="k" data-i18n="fact_edu">Formación</span><span class="v" data-i18n="fact_edu_v">Ingeniero en Sistemas — UTN</span></li>
-        <li><span class="k" data-i18n="fact_grad">Egreso</span><span class="v">2026</span></li>
-        <li><span class="k" data-i18n="fact_lang">Idiomas</span><span class="v" data-i18n="fact_lang_v">Español nativo · Inglés intermedio/avanzado</span></li>
-        <li><span class="k" data-i18n="fact_cit">Ciudadanía</span><span class="v" data-i18n="fact_cit_v">Argentina · Austria (UE)</span></li>
-      </ul>
+    <div class="wrap">
+      <div class="head"><h2 class="split" data-i18n="about_title">Construyendo software con foco en resultados reales</h2><div class="shape" data-shape="tag" aria-hidden="true"></div></div>
+      <div class="about-grid">
+        <div class="about-txt">
+          <p data-i18n-html="about_p1">Soy desarrollador <strong>Full Stack</strong> con más de 2 años de experiencia en desarrollo de software, combinando experiencia profesional y proyectos propios. Desarrollo aplicaciones web y móviles, incluyendo apps que controlan hardware por <strong>Bluetooth</strong>. Trabajé en remoto para una empresa de México, desarrollando para clientes de distintos países y participando en todo el ciclo de desarrollo.</p>
+          <p data-i18n-html="about_p2">Me adapto rápido a nuevos stacks, trabajo con metodologías ágiles y priorizo un código mantenible. Soy <strong>Ingeniero en Sistemas de Información</strong> por la UTN, lo que me da una mirada más amplia sobre procesos y arquitectura, además del código.</p>
+          <p data-i18n="about_p3">Busco seguir creciendo dentro de un equipo de desarrollo donde pueda aportar mi experiencia y asumir nuevos desafíos técnicos.</p>
+        </div>
+        <ul class="facts">
+          <li data-p style="--dx:60px"><span class="k" data-i18n="fact_edu">Formación</span><span class="v" data-i18n="fact_edu_v">Ingeniero en Sistemas de Información, UTN (2026)</span></li>
+          <li data-p style="--dx:60px"><span class="k" data-i18n="fact_loc">Ubicación</span><span class="v" data-i18n="footer_loc">San Francisco, Córdoba, Argentina</span></li>
+          <li data-p style="--dx:60px"><span class="k" data-i18n="fact_lang">Idiomas</span><span class="v" data-i18n="fact_lang_v">Español nativo · Inglés intermedio/avanzado</span></li>
+          <li data-p style="--dx:60px"><span class="k" data-i18n="fact_cit">Ciudadanía</span><span class="v" data-i18n="fact_cit_v">Argentina y Austria. Habilitado para trabajar en la UE, sin visa</span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <section id="experience">
     <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5.8A1.8 1.8 0 0 1 9.8 4h4.4A1.8 1.8 0 0 1 16 5.8V7M3 12h18"/></svg></div>
-        <span class="eyebrow" data-i18n="exp_eyebrow">Trayectoria</span>
-        <h2 class="sec-title" data-i18n="exp_title">Experiencia</h2>
-      </div>
-      <div class="exp-grid">
-
-        <div class="exp-card">
-          <div class="exp-date mono" data-i18n="exp4_date">OCT 2026 — ACTUALIDAD</div>
-          <div class="edu-head">
-            <div class="edu-logo"><img src="./assets/logos-experiencia/logo-wontechgroup.jpg" alt=""></div>
-            <div><div class="exp-role" data-i18n="exp4_role">Desarrollador de Software</div><div class="exp-co">Won Tech Group S.A.</div></div>
-          </div>
-          <div class="exp-loc" data-i18n="exp4_loc">San Francisco, Córdoba · Presencial · Jornada completa</div>
-          <div class="exp-desc" data-i18n="exp4_desc">Desarrollo aplicaciones web y móviles que controlan los equipos de la empresa por Bluetooth, además de sus sitios web. Asesoro a clientes sobre el uso de la app y los equipos, y participo en decisiones de producto, proveedores y armado de hardware.</div>
-        </div>
-
-        <div class="exp-card">
-          <div class="exp-date mono" data-i18n="exp3_date">DIC 2025 — ABR 2026</div>
-          <div class="edu-head">
-            <div class="edu-logo"><img src="./assets/logos-experiencia/logo-mcdonalds.jpg" alt=""></div>
-            <div><div class="exp-role">General Crew</div><div class="exp-co">McDonald's</div></div>
-          </div>
-          <div class="exp-loc" data-i18n="exp3_loc">Idaho Springs, Colorado · Presencial · Jornada completa</div>
-          <div class="exp-desc" data-i18n="exp3_desc">Atención al cliente en un entorno 100% en inglés, dentro de un equipo multicultural — organización, rapidez y resolución bajo presión.</div>
-        </div>
-
-        <div class="exp-card">
-          <div class="exp-date mono" data-i18n="exp2_date">DIC 2024 — DIC 2025</div>
-          <div class="edu-head">
-            <div class="edu-logo"><img src="./assets/logos-experiencia/logo-diariosports.jpg" alt=""></div>
-            <div><div class="exp-role" data-i18n="exp2_role">Desarrollador Web</div><div class="exp-co">DiarioSports</div></div>
-          </div>
-          <div class="exp-loc" data-i18n="exp2_loc">San Francisco, Córdoba · En remoto · Profesional independiente</div>
-          <div class="exp-desc" data-i18n="exp2_desc">Refactorización y optimización de un sitio en WordPress (PHP, JavaScript, MySQL): nuevas funcionalidades, mejoras de rendimiento y UX/UI, y resolución de errores en frontend y backend.</div>
-        </div>
-
-        <div class="exp-card">
-          <div class="exp-date mono" data-i18n="exp1_date">JUN 2024 — JUN 2025</div>
-          <div class="edu-head">
-            <div class="edu-logo"><img src="./assets/logos-experiencia/logo-tinegocios.jpg" alt=""></div>
-            <div><div class="exp-role" data-i18n="exp1_role">Desarrollador Full Stack</div><div class="exp-co">TINegocios</div></div>
-          </div>
-          <div class="exp-loc" data-i18n="exp1_loc">México · En remoto · Jornada parcial</div>
-          <div class="exp-desc" data-i18n="exp1_desc">Desarrollo de apps web y móviles para clientes extranjeros, bajo metodologías ágiles (Scrum/Jira), participando en todo el ciclo: requerimientos, implementación y seguimiento.</div>
-        </div>
-
+      <div class="head"><h2 class="split" data-i18n="exp_title">Experiencia</h2><div class="shape" data-shape="branch" aria-hidden="true"></div></div>
+      <div class="log" id="log">
+        <svg aria-hidden="true"></svg>
+        <article class="job">
+          <div class="job-h" data-p style="--dx:-50px"><img class="logo" src="./assets/logos-experiencia/logo-wontechgroup.jpg" alt=""><div><h3 data-i18n="exp4_role">Desarrollador de Software</h3><div class="co">Won Tech Group S.A.</div><div class="meta" data-i18n="exp4_loc">San Francisco, Córdoba · Presencial · Jornada completa</div><div class="date" data-i18n="exp4_date">Oct 2026 – Actualidad</div></div></div>
+          <div class="job-d" data-p style="--dx:70px"><p data-i18n="exp4_desc">Desarrollo apps web y móviles que controlan los equipos de la empresa por Bluetooth, además de sus sitios web. Asesoro técnicamente a clientes, elaboro documentación y participo en decisiones de producto y proveedores, y en el armado de hardware.</p><div class="stack"><span>TypeScript</span> <span>React</span> <span>Next.js</span> <span>Node.js</span> <span>PostgreSQL</span> <span>Docker</span> <span>AWS</span> <span>React Native</span></div></div>
+        </article>
+        <article class="job">
+          <div class="job-h" data-p style="--dx:-50px"><img class="logo" src="./assets/logos-experiencia/logo-mcdonalds.jpg" alt=""><div><h3>General Crew</h3><div class="co">McDonald's</div><div class="meta" data-i18n="exp3_loc">Idaho Springs, Colorado · Presencial · Jornada completa</div><div class="date" data-i18n="exp3_date">Dic 2025 – Abr 2026</div></div></div>
+          <div class="job-d" data-p style="--dx:70px"><p data-i18n="exp3_desc">Atención al cliente en un entorno 100% en inglés, dentro de un equipo multicultural — organización, rapidez y resolución bajo presión.</p></div>
+        </article>
+        <article class="job">
+          <div class="job-h" data-p style="--dx:-50px"><img class="logo" src="./assets/logos-experiencia/logo-diariosports.jpg" alt=""><div><h3 data-i18n="exp2_role">Desarrollador Web</h3><div class="co">DiarioSports</div><div class="meta" data-i18n="exp2_loc">San Francisco, Córdoba · En remoto · Profesional independiente</div><div class="date" data-i18n="exp2_date">Dic 2024 – Dic 2025</div></div></div>
+          <div class="job-d" data-p style="--dx:70px"><p data-i18n="exp2_desc">Desarrollo, refactorización y optimización de funciones en WordPress, con mejoras de rendimiento y UX. Resolución de errores en frontend y backend, con control de versiones en Git.</p><div class="stack"><span>WordPress</span> <span>PHP</span> <span>JavaScript</span> <span>HTML</span> <span>CSS</span> <span>MySQL</span> <span>Git</span> <span>GitHub</span></div></div>
+        </article>
+        <article class="job">
+          <div class="job-h" data-p style="--dx:-50px"><img class="logo" src="./assets/logos-experiencia/logo-tinegocios.jpg" alt=""><div><h3 data-i18n="exp1_role">Desarrollador Full Stack</h3><div class="co">TINegocios</div><div class="meta" data-i18n="exp1_loc">México · En remoto · Jornada parcial</div><div class="date" data-i18n="exp1_date">Jun 2024 – Jun 2025</div></div></div>
+          <div class="job-d" data-p style="--dx:70px"><p data-i18n="exp1_desc">Desarrollo de apps web y móviles para clientes internacionales, del análisis de requerimientos a la entrega y el seguimiento. Trabajo con Scrum y Jira, soporte técnico y acompañamiento a nuevos integrantes.</p><div class="stack"><span>PHP</span> <span>CodeIgniter</span> <span>Laravel</span> <span>JavaScript</span> <span>Vue</span> <span>Bootstrap</span> <span>Node.js</span> <span>React Native</span> <span>WordPress</span> <span>SQL</span> <span>Puppeteer</span> <span>Figma</span></div></div>
+        </article>
       </div>
 
-      <div class="block-head" id="formacion">
-        <div class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 9.5 12 5l9.5 4.5L12 14 2.5 9.5z"/><path d="M6.5 11.7V16c0 .9 2.4 2.6 5.5 2.6s5.5-1.7 5.5-2.6v-4.3M21.5 9.5V15"/></svg></div>
-        <h3 class="block-title" data-i18n="edu_title">Formación</h3>
-      </div>
-      <div class="edu-grid">
-        <div class="exp-card">
-          <div class="exp-date mono">2021 — 2026</div>
-          <div class="edu-head">
-            <div class="edu-logo"><img src="./assets/logos-formacion/logo-utn.jpg" alt=""></div>
-            <div><div class="exp-role" data-i18n="edu4_role">Ingeniero en Sistemas de Información</div><div class="exp-co">Universidad Tecnológica Nacional</div></div>
+      <div class="edu-wrap" id="formacion">
+        <div>
+          <h2 data-i18n="edu_title" class="split">Formación</h2>
+          <div class="edu" data-p style="--dy:50px">
+            <img class="logo" src="./assets/logos-formacion/logo-utn.jpg" alt="">
+            <div><h3 data-i18n="edu4_role">Ingeniero en Sistemas de Información</h3><div class="co" data-i18n="edu4_co">Universidad Tecnológica Nacional</div><div class="meta" data-i18n="edu4_desc">Facultad Regional San Francisco</div><div class="date">2021 – 2026</div></div>
           </div>
-          <div class="exp-desc" data-i18n="edu4_desc">Egresado en 2026.</div>
+          <div class="edu" data-p style="--dy:50px">
+            <img class="logo" src="./assets/logos-formacion/logo-secundario.jpg" alt="">
+            <div><h3 data-i18n="edu1_role">Bachiller en Economía y Administración</h3><div class="co" data-i18n="edu1_co">E.E.S. Orientada Particular Incorporada N.º 8095</div><div class="meta" data-i18n="edu1_desc">Título de educación secundaria obtenido en la provincia de Santa Fe, Argentina. Expedido en dic. de 2020.</div><div class="date">2016 – 2020</div>
+            <a class="link" href="./assets/titulos/T%C3%ADtulo%20Secundario%20-%20Agust%C3%ADn%20Farber.pdf" target="_blank" rel="noopener" data-i18n="edu1_view">Título ↗</a></div>
+          </div>
         </div>
-        <div class="exp-card">
-          <div class="exp-date mono">2016 — 2020</div>
-          <div class="edu-head">
-            <div class="edu-logo"><img src="./assets/logos-formacion/logo-secundario.jpg" alt=""></div>
-            <div><div class="exp-role" data-i18n="edu1_role">Bachiller en Economía y Administración</div><div class="exp-co" data-i18n="edu1_co">E.E.S. Orientada Particular Incorporada N.º 8095</div></div>
-          </div>
-          <div class="exp-desc" data-i18n="edu1_desc">Título de educación secundaria obtenido en la provincia de Santa Fe, Argentina. Expedido en dic. de 2020.</div>
-          <a class="cert-link" href="./assets/titulos/T%C3%ADtulo%20Secundario%20-%20Agust%C3%ADn%20Farber.pdf" target="_blank" rel="noopener" data-i18n="edu1_view">Título ↗</a>
-        </div>
-      </div>
-
-      <div class="block-head" id="certificados">
-        <div class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="m8.6 13.2-1.5 6.3L12 17.2l4.9 2.3-1.5-6.3"/></svg></div>
-        <h3 class="block-title" data-i18n="cert_title">Certificados</h3>
-      </div>
-      <div class="cert-grid">
-        <div class="cert-card">
-          <div class="exp-date mono" data-i18n="cert5_when">dic. 2025</div>
-          <div class="edu-head">
-            <div class="edu-logo"><img src="./assets/logos-formacion/logo-skyenglish.jpg" alt=""></div>
-            <div>
-              <div class="exp-role" data-i18n="cert5_title">Inglés Intermediate</div>
-              <div class="exp-co">Sky English Institute</div>
-            </div>
-          </div>
-          <a class="cert-link" href="./assets/titulos/Sky%20English%20Institute%20-%202025.jpg" target="_blank" rel="noopener" data-i18n="cert_view">Certificado ↗</a>
-        </div>
-        <div class="cert-card">
-          <div class="exp-date mono" data-i18n="cert6_when">ago. 2026</div>
-          <div class="edu-head">
-            <div class="edu-logo"><img src="./assets/logos-formacion/logo-coderhouse.jpg" alt=""></div>
-            <div>
-              <div class="exp-role" data-i18n="cert6_title">Desarrollo Web</div>
-              <div class="exp-co">Coderhouse</div>
-            </div>
-          </div>
-          <a class="cert-link" href="./assets/titulos/AgustinFarber_Certificado_DesarrolloWeb_Coderhouse.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Certificado ↗</a>
-        </div>
-        <div class="cert-card">
-          <div class="exp-date mono" data-i18n="cert7_when">oct. 2026</div>
-          <div class="edu-head">
-            <div class="edu-logo"><img src="./assets/logos-formacion/logo-coderhouse.jpg" alt=""></div>
-            <div>
-              <div class="exp-role" data-i18n="cert7_title">JavaScript</div>
-              <div class="exp-co">Coderhouse</div>
-            </div>
-          </div>
-          <a class="cert-link" href="./assets/titulos/AgustinFarber_Certificado_JavaScript_Coderhouse.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Certificado ↗</a>
+        <div id="certificados">
+          <h2 data-i18n="cert_title" class="split">Certificados</h2>
+          <div class="edu" data-p style="--dy:50px"><img class="logo" src="./assets/logos-formacion/logo-coderhouse.jpg" alt=""><div><h3 data-i18n="cert7_title">JavaScript</h3><div class="co">Coderhouse</div><div class="date" data-i18n="cert7_when">oct. 2026</div><a class="link" href="./assets/titulos/AgustinFarber_Certificado_JavaScript_Coderhouse.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Certificado ↗</a></div></div>
+          <div class="edu" data-p style="--dy:50px"><img class="logo" src="./assets/logos-formacion/logo-coderhouse.jpg" alt=""><div><h3 data-i18n="cert6_title">Desarrollo Web</h3><div class="co">Coderhouse</div><div class="date" data-i18n="cert6_when">ago. 2026</div><a class="link" href="./assets/titulos/AgustinFarber_Certificado_DesarrolloWeb_Coderhouse.pdf" target="_blank" rel="noopener" data-i18n="cert_view">Certificado ↗</a></div></div>
+          <div class="edu" data-p style="--dy:50px"><img class="logo" src="./assets/logos-formacion/logo-skyenglish.jpg" alt=""><div><h3 data-i18n="cert5_title">Inglés Intermediate</h3><div class="co">Sky English Institute</div><div class="date" data-i18n="cert5_when">dic. 2025</div><a class="link" href="./assets/titulos/Sky%20English%20Institute%20-%202025.jpg" target="_blank" rel="noopener" data-i18n="cert_view">Certificado ↗</a></div></div>
         </div>
       </div>
     </div>
@@ -420,416 +456,352 @@
 
   <section id="projects">
     <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M8.5 13 6.5 15l2 2M15.5 13l2 2-2 2"/></svg></div>
-        <span class="eyebrow" data-i18n="proj_eyebrow">Mi trabajo</span>
-        <h2 class="sec-title" data-i18n="proj_title">Proyecto destacado</h2>
+      <div class="head"><h2 class="split" data-i18n="proj_title">Proyectos</h2><div class="shape" data-shape="pin" aria-hidden="true"></div></div>
+      <div class="feat-top">
+        <div><h3 data-i18n="alum_title">CIVORA — Gestión de Alumbrado Público</h3><div class="meta" data-i18n="alum_tag">Proyecto final de carrera · UTN · Mar 2025 – Sep 2026</div></div>
+        <p data-i18n="alum_p1">Plataforma web para la Municipalidad de San Francisco (Córdoba). La gestión del alumbrado público dependía de procesos manuales y dispersos, sin visibilidad clara de dónde estaban las luminarias ni su estado.</p>
       </div>
 
-      <div class="feat-card">
-        <div class="feat-media carousel is-single" id="alumbradoCarousel">
-          <div class="carousel-track">
-            <div class="carousel-slide is-active">
-              <img src="./assets/img/alumbrado/01-login.jpg" alt="Login de Gestión de Alumbrado Público" data-i18n-alt="alum_img1_alt">
-            </div>
-          </div>
-          <button class="carousel-btn prev" type="button" data-i18n-aria="carousel_prev" aria-label="Imagen anterior">‹</button>
-          <button class="carousel-btn next" type="button" data-i18n-aria="carousel_next" aria-label="Imagen siguiente">›</button>
-          <div class="carousel-dots"></div>
+      <div class="city" id="city" data-p style="--ds:.14;--dy:60px">
+        <svg role="img" data-i18n-aria="city_aria" aria-label="Mapa interactivo con luminarias y ruta de reparación"></svg>
+        <div class="city-bar">
+          <output id="cityOut" aria-live="polite"></output>
+          <button class="btn btn-ghost btn-s" id="cityAdd" type="button" data-i18n="city_add">Reportar otra</button>
+          <button class="btn btn-primary btn-s" id="cityGo" type="button" data-i18n="city_go">Enviar cuadrilla</button>
         </div>
-        <div class="feat-body">
-          <span class="feat-tag" data-i18n="alum_tag">Proyecto final de carrera · UTN · Mar 2025 – Sep 2026</span>
-          <h3 class="feat-title" data-i18n="alum_title">CIVORA — Gestión de Alumbrado Público</h3>
-          <p data-i18n="alum_p1">Como proyecto final de mi carrera, encaré un problema real de mi ciudad: la gestión del alumbrado público dependía de procesos manuales y dispersos, sin visibilidad clara de dónde estaban las luminarias ni su estado.</p>
-          <p data-i18n="alum_p2">En equipo de dos desarrollamos CIVORA, una plataforma web que centraliza ese proceso y lo ubica en el mapa. La construimos en 8 sprints con Scrum, validando cada avance con los responsables municipales en las Sprint Reviews.</p>
-          <ul>
-            <li data-i18n-html="alum_li1"><strong>Geolocalización:</strong> luminarias y reclamos sobre un mapa interactivo (Google Maps, con Mapbox como respaldo).</li>
-            <li data-i18n-html="alum_li2"><strong>Hojas de ruta optimizadas:</strong> ordena las reparaciones por prioridad y cercanía y estima los tiempos de cada salida.</li>
-            <li data-i18n-html="alum_li3"><strong>Panel de indicadores y asistente:</strong> métricas del servicio para los supervisores y ayuda integrada para cada rol.</li>
-            <li data-i18n-html="alum_li4"><strong>Stack:</strong> backend en CodeIgniter 4 (PHP), frontend en Vue.js y Bootstrap 5, base de datos MySQL.</li>
-          </ul>
-          <div class="feat-icons">
-            <span class="chip">Vue.js</span>
-            <span class="chip">HTML</span>
-            <span class="chip">CSS</span>
-            <span class="chip">JavaScript</span>
-            <span class="chip">PHP</span>
-            <span class="chip">CodeIgniter 4</span>
-            <span class="chip">Google Maps</span>
-            <span class="chip">Mapbox</span>
-            <span class="chip">Bootstrap 5</span>
-            <span class="chip">MySQL</span>
+      </div>
+      <p class="city-note" data-i18n="city_note">Tocá las luminarias para reportarlas y mirá cómo se recalcula la ruta. Es una demo simplificada que hice para este portfolio, no el sistema real.</p>
+
+      <div class="feat-body">
+        <ul>
+          <li data-i18n="alum_p2">En equipo de dos desarrollamos CIVORA, una plataforma web que centraliza ese proceso y lo ubica en el mapa. La construimos en 8 sprints con Scrum, validando cada avance con los responsables municipales en las Sprint Reviews.</li>
+          <li data-i18n-html="alum_li1"><strong>Geolocalización:</strong> luminarias y reclamos sobre un mapa interactivo (Google Maps, con Mapbox como respaldo).</li>
+          <li data-i18n-html="alum_li2"><strong>Hojas de ruta optimizadas:</strong> ordena las reparaciones por prioridad y cercanía y estima los tiempos de cada salida.</li>
+          <li data-i18n-html="alum_li3"><strong>Panel de indicadores y asistente:</strong> métricas del servicio para los supervisores y ayuda integrada para cada rol.</li>
+          <li data-i18n-html="alum_li4"><strong>Stack:</strong> backend en CodeIgniter 4 (PHP), frontend en Vue.js y Bootstrap 5, base de datos MySQL.</li>
+        </ul>
+        <div>
+          <!-- Para sumar capturas de CIVORA: agregar más .carousel-slide; los controles aparecen solos -->
+          <div class="carousel shot is-single">
+            <div class="carousel-slide is-active"><img src="./assets/img/alumbrado/01-login.webp" loading="lazy" alt="" data-i18n-alt="alum_img1_alt"></div>
+            <button class="carousel-btn prev" type="button" data-i18n-aria="carousel_prev" aria-label="Imagen anterior">‹</button>
+            <button class="carousel-btn next" type="button" data-i18n-aria="carousel_next" aria-label="Imagen siguiente">›</button>
+            <div class="carousel-dots"></div>
           </div>
+          <div class="stack"><span>CodeIgniter 4</span> <span>PHP</span> <span>Vue.js</span> <span>JavaScript</span> <span>HTML</span> <span>CSS</span> <span>Bootstrap 5</span> <span>MySQL</span> <span>Google Maps</span> <span>Mapbox</span></div>
         </div>
       </div>
 
-      <div class="proj-grid">
-        <div class="proj-card">
-          <div class="proj-media"><img src="./assets/img/caldero/01-hero.jpg" alt="El Caldero Chorreante"></div>
-          <div class="proj-info">
-            <span class="proj-tag" data-i18n="cald_tag">Proyecto final · Coderhouse</span>
-            <h3 class="proj-title">El Caldero Chorreante</h3>
-            <p class="proj-desc" data-i18n="cald_desc">Sitio web de un café-librería mágico ficticio inspirado en Harry Potter: carta, agenda de eventos, sección institucional y contacto. Proyecto final del curso de Desarrollo Web.</p>
-            <div class="proj-stack">
-              <span class="chip">HTML</span><span class="chip">SCSS</span><span class="chip">CSS</span><span class="chip">Vercel</span>
-            </div>
-            <div class="proj-links">
-              <a href="https://sitio-estatico-el-caldero-chorreante-agustin-farber.vercel.app/" target="_blank" rel="noopener" data-i18n="cald_link">Sitio en producción ↗</a>
-            </div>
-          </div>
-        </div>
-        <div class="proj-card">
-          <div class="proj-media"><img src="./assets/img/pedido/01.jpg" alt="Simulador de Pedido — El Caldero Chorreante" data-i18n-alt="pedido_alt"></div>
-          <div class="proj-info">
-            <span class="proj-tag" data-i18n="pedido_tag">Proyecto final · JavaScript</span>
-            <h3 class="proj-title">Simulador de Pedido — El Caldero Chorreante</h3>
-            <p class="proj-desc" data-i18n="pedido_desc">Simulador de pedido para un café-librería ficticio. Es la entrega final de JavaScript en Coderhouse: ver la carta, elegir productos, modificar cantidades, calcular el total y confirmar el pedido.</p>
-            <div class="proj-stack">
-              <span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span>
-            </div>
-            <div class="proj-links">
-              <a href="https://simulador-pedido-el-caldero-chorreante-agustin-farber.vercel.app/" target="_blank" rel="noopener" data-i18n="cald_link">Sitio en producción ↗</a>
-            </div>
-          </div>
-        </div>
-        <div class="proj-card">
-          <div class="proj-media"><img src="./assets/img/mesa/01.jpg" alt="Mesa de Show" data-i18n-alt="mesa_alt"></div>
-          <div class="proj-info">
-            <span class="proj-tag" data-i18n="mesa_tag">React</span>
-            <h3 class="proj-title">Mesa de Show</h3>
-            <p class="proj-desc" data-i18n="mesa_desc">Aplicación web para armar el set de un recital antes de subir al escenario. Ordenás los temas, la app suma el tiempo del venue, marca los saltos largos de tonalidad y dibuja la curva de energía.</p>
-            <div class="proj-stack">
-              <span class="chip">React</span><span class="chip">JavaScript</span>
-            </div>
-            <div class="proj-links">
-              <a href="https://mesa-de-show-agustin-farber.vercel.app/" target="_blank" rel="noopener" data-i18n="cald_link">Sitio en producción ↗</a>
-            </div>
-          </div>
-        </div>
+      <div class="stackp">
+        <article class="proj" style="--n:0"><div class="shot"><img src="./assets/img/mesa/01.jpg" loading="lazy" alt="Mesa de Show"></div><div class="pi"><h3>Mesa de Show</h3><div class="meta" data-i18n="mesa_tag">React</div><p class="d" data-i18n="mesa_desc">Aplicación web para armar el set de un recital antes de subir al escenario. Ordenás los temas, la app suma el tiempo del venue, marca los saltos largos de tonalidad y dibuja la curva de energía.</p><div class="stack"><span>React</span> <span>JavaScript</span></div><a class="link" href="https://mesa-de-show-agustin-farber.vercel.app/" target="_blank" rel="noopener" data-i18n="cald_link">Sitio en producción ↗</a></div></article>
+        <article class="proj" style="--n:1"><div class="shot"><img src="./assets/img/pedido/01.jpg" loading="lazy" alt="Simulador de Pedido — El Caldero Chorreante"></div><div class="pi"><h3>Simulador de Pedido — El Caldero Chorreante</h3><div class="meta" data-i18n="pedido_tag">Proyecto final · JavaScript</div><p class="d" data-i18n="pedido_desc">Simulador de pedido para un café-librería ficticio. Es la entrega final de JavaScript en Coderhouse: ver la carta, elegir productos, modificar cantidades, calcular el total y confirmar el pedido.</p><div class="stack"><span>JavaScript</span> <span>HTML</span> <span>CSS</span></div><a class="link" href="https://simulador-pedido-el-caldero-chorreante-agustin-farber.vercel.app/" target="_blank" rel="noopener" data-i18n="cald_link">Sitio en producción ↗</a></div></article>
+        <article class="proj" style="--n:2"><div class="shot"><img src="./assets/img/caldero/01-hero.jpg" loading="lazy" alt="El Caldero Chorreante"></div><div class="pi"><h3>El Caldero Chorreante</h3><div class="meta" data-i18n="cald_tag">Proyecto final · Coderhouse</div><p class="d" data-i18n="cald_desc">Sitio web de un café-librería mágico ficticio inspirado en Harry Potter: carta, agenda de eventos, sección institucional y contacto. Proyecto final del curso de Desarrollo Web.</p><div class="stack"><span>HTML</span> <span>SCSS</span> <span>CSS</span> <span>Vercel</span></div><a class="link" href="https://sitio-estatico-el-caldero-chorreante-agustin-farber.vercel.app/" target="_blank" rel="noopener" data-i18n="cald_link">Sitio en producción ↗</a></div></article>
       </div>
-
     </div>
   </section>
 
   <section id="skills">
     <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 8-3.5 4L8 16M16 8l3.5 4L16 16M13.2 6l-2.4 12"/></svg></div>
-        <span class="eyebrow" data-i18n="skills_eyebrow">Stack</span>
-        <h2 class="sec-title" data-i18n="skills_title">Tecnologías y herramientas</h2>
+      <div class="head"><h2 class="split" data-i18n="skills_title">Tecnologías y herramientas</h2><div class="shape" data-shape="cube" aria-hidden="true"></div></div>
+      <div class="filters" id="filters" role="group" data-i18n-aria="filter_aria" aria-label="Filtrar tecnologías por dónde las usé">
+        <button type="button" data-f="" aria-pressed="true" data-i18n="filter_all">Todas</button>
+        <button type="button" data-f="won" aria-pressed="false">Won Tech Group</button>
+        <button type="button" data-f="diario" aria-pressed="false">DiarioSports</button>
+        <button type="button" data-f="ti" aria-pressed="false">TINegocios</button>
+        <button type="button" data-f="civora" aria-pressed="false">CIVORA</button>
       </div>
-
-      <div class="skills-block">
-        <h3 data-i18n="skills_lang">Lenguajes</h3>
-        <div class="sub" data-i18n="skills_lang_sub">Las bases con las que construyo día a día.</div>
-        <div class="icon-row">
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"></div><span>HTML</span></div>
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"></div><span>CSS</span></div>
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"></div><span>JavaScript</span></div>
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg"></div><span>TypeScript</span></div>
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg"></div><span>PHP</span></div>
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"></div><span>Python</span></div>
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg"></div><span>C++</span></div>
-        </div>
-      </div>
-
-      <div class="skills-block">
-        <h3 data-i18n="skills_fw">Frameworks y librerías</h3>
-        <div class="sub" data-i18n="skills_fw_sub">Con lo que armo el frontend y el backend.</div>
-        <div class="icon-row">
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"></div><span>React</span></div>
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"></div><span>React Native</span></div>
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg"></div><span>Vue.js</span></div>
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"></div><span>Node.js</span></div>
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg"></div><span>Laravel</span></div>
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/codeigniter/codeigniter-plain.svg"></div><span>CodeIgniter</span></div>
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/wordpress/wordpress-plain.svg"></div><span>WordPress</span></div>
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg"></div><span>Tailwind</span></div>
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg"></div><span>Bootstrap</span></div>
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg" alt="Vite"></div><span>Vite</span></div>
-        </div>
-      </div>
-
-      <div class="skills-block">
-        <h3 data-i18n="skills_api">APIs y mapas</h3>
-        <div class="sub" data-i18n="skills_api_sub">Servicios con los que integro geolocalización y datos.</div>
-        <div class="icon-row">
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.simpleicons.org/googlemaps/4285F4" alt="Google Maps"></div><span>Google Maps</span></div>
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.simpleicons.org/mapbox/FFFFFF" alt="Mapbox"></div><span>Mapbox</span></div>
-        </div>
-      </div>
-
-      <div class="skills-block">
-        <h3 data-i18n="skills_db">Bases de datos</h3>
-        <div class="sub" data-i18n="skills_db_sub">Donde vive la información.</div>
-        <div class="icon-row">
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"></div><span>MySQL</span></div>
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"></div><span>PostgreSQL</span></div>
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg"></div><span>Firebase</span></div>
-        </div>
-      </div>
-
-      <div class="skills-block">
-        <h3 data-i18n="skills_tools">Herramientas</h3>
-        <div class="sub" data-i18n="skills_tools_sub">Lo que uso para trabajar en equipo y entregar.</div>
-        <div class="icon-row">
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"></div><span>Git</span></div>
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"></div><span>GitHub</span></div>
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg"></div><span>Jira</span></div>
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/trello/trello-plain.svg"></div><span>Trello</span></div>
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/slack/slack-original.svg"></div><span>Slack</span></div>
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg"></div><span>Figma</span></div>
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg"></div><span>Postman</span></div>
-          <div class="icon-item"><div class="icon-box"><img src="https://cdn.simpleicons.org/puppeteer/40B5A4" alt="Puppeteer"></div><span>Puppeteer</span></div>
-        </div>
-      </div>
+      <div class="sk-row"><h3 data-i18n="skills_lang">Lenguajes</h3><ul>
+        <li data-u="diario ti civora"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="" loading="lazy">JavaScript</li>
+        <li data-u="won"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="" loading="lazy">TypeScript</li>
+        <li data-u="diario ti civora"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="" loading="lazy">PHP</li>
+        <li data-u=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="" loading="lazy">Python</li>
+        <li data-u="ti"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2373C2FB%22%20stroke-width%3D%221.8%22%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%225.5%22%20rx%3D%228%22%20ry%3D%223%22%2F%3E%3Cpath%20d%3D%22M4%205.5v13c0%201.7%203.6%203%208%203s8-1.3%208-3v-13M4%2012c0%201.7%203.6%203%208%203s8-1.3%208-3%22%2F%3E%3C%2Fsvg%3E" alt="" loading="lazy">SQL</li>
+        <li data-u="diario civora"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="" loading="lazy">HTML</li>
+        <li data-u="diario civora"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="" loading="lazy">CSS</li>
+        <li data-u=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="" loading="lazy">C++</li>
+      </ul></div>
+      <div class="sk-row"><h3 data-i18n="skills_fw">Frameworks y librerías</h3><ul>
+        <li data-u="won"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" loading="lazy">React</li>
+        <li data-u="won"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" alt="" loading="lazy" class="inv">Next.js</li>
+        <li data-u="won ti"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" loading="lazy">React Native</li>
+        <li data-u="ti civora"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" alt="" loading="lazy">Vue.js</li>
+        <li data-u="won ti"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="" loading="lazy">Node.js</li>
+        <li data-u="ti"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" alt="" loading="lazy">Laravel</li>
+        <li data-u="ti civora"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/codeigniter/codeigniter-plain.svg" alt="" loading="lazy">CodeIgniter</li>
+        <li data-u="diario ti"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/wordpress/wordpress-plain.svg" alt="" loading="lazy" class="inv">WordPress</li>
+        <li data-u=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="" loading="lazy">Tailwind CSS</li>
+        <li data-u="ti civora"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="" loading="lazy">Bootstrap</li>
+        <li data-u=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg" alt="" loading="lazy">Vite</li>
+      </ul></div>
+      <div class="sk-row"><h3 data-i18n="skills_db">Bases de datos</h3><ul>
+        <li data-u="diario civora"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="" loading="lazy" class="lit">MySQL</li>
+        <li data-u="won"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="" loading="lazy">PostgreSQL</li>
+        <li data-u=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" alt="" loading="lazy">Firebase</li>
+      </ul></div>
+      <div class="sk-row"><h3 data-i18n="skills_api">APIs y mapas</h3><ul>
+        <li data-u="civora"><img src="https://cdn.simpleicons.org/googlemaps/4285F4" alt="" loading="lazy">Google Maps</li>
+        <li data-u="civora"><img src="https://cdn.simpleicons.org/mapbox/FFFFFF" alt="" loading="lazy" class="white">Mapbox</li>
+      </ul></div>
+      <div class="sk-row"><h3 data-i18n="skills_tools">Herramientas</h3><ul>
+        <li data-u="won"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="" loading="lazy">Docker</li>
+        <li data-u="won"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original.svg" alt="" loading="lazy" class="inv">AWS</li>
+        <li data-u="diario"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="" loading="lazy">Git</li>
+        <li data-u="diario"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="" loading="lazy" class="inv">GitHub</li>
+        <li data-u="ti"><img src="https://cdn.simpleicons.org/puppeteer/40B5A4" alt="" loading="lazy">Puppeteer</li>
+        <li data-u="ti"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg" alt="" loading="lazy">Jira</li>
+        <li data-u="ti"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="" loading="lazy">Figma</li>
+        <li data-u=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" alt="" loading="lazy">Postman</li>
+        <li data-u=""><img src="https://cdn.jsdelivr.net/gh/vscode-icons/vscode-icons/icons/file_type_excel.svg" alt="" loading="lazy">Excel</li>
+        <li data-u=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/trello/trello-plain.svg" alt="" loading="lazy">Trello</li>
+        <li data-u=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/slack/slack-original.svg" alt="" loading="lazy">Slack</li>
+      </ul></div>
     </div>
   </section>
 
   <section id="contact">
-    <div class="glow" style="width:600px;height:400px;background:var(--violet);left:50%;top:0;transform:translateX(-50%);opacity:.18;"></div>
-    <div class="wrap" style="position:relative;z-index:1;">
-      <div class="sec-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></div>
-      <span class="eyebrow" data-i18n="contact_eyebrow">Contacto</span>
-      <h2 class="sec-title" data-i18n="contact_title">Hablemos</h2>
-      <p style="color:var(--dim);max-width:52ch;margin:16px auto 0;" data-i18n="contact_p">Estoy buscando nuevos desafíos y disponible para nuevas oportunidades. Si tenés un proyecto en mente, escribime.</p>
+    <div class="wrap">
+      <div class="head"><h2 class="split" data-i18n="contact_title">Hablemos</h2><div class="shape" data-shape="pointer" aria-hidden="true"></div></div>
+      <p data-i18n="contact_p">Estoy buscando nuevos desafíos y disponible para nuevas oportunidades. Si tenés un proyecto en mente, escribime.</p>
+      <div class="mail" data-p style="--dx:-80px">
+        <a href="mailto:agustinfarber.ing@gmail.com">agustinfarber.ing@gmail.com</a>
+        <button class="btn btn-ghost btn-s" id="copyMail" type="button" data-i18n="copy">Copiar</button>
+      </div>
       <div class="contact-links">
-        <a class="contact-card" href="mailto:agusfarber@gmail.com">
-          <span class="ico">✉️</span><span class="txt"><span class="k" data-i18n="contact_email">Correo</span><br><span class="v">agusfarber@gmail.com</span></span>
-        </a>
-        <a class="contact-card" href="https://www.linkedin.com/in/agust%C3%ADn-farber" target="_blank" rel="noopener">
-          <span class="ico">in</span><span class="txt"><span class="k">LinkedIn</span><br><span class="v">agustín-farber</span></span>
-        </a>
-        <a class="contact-card" href="https://github.com/agusfarber" target="_blank" rel="noopener">
-          <span class="ico">⌥</span><span class="txt"><span class="k">GitHub</span><br><span class="v">agusfarber</span></span>
-        </a>
-        <a class="contact-card" href="tel:+5493492322894">
-          <span class="ico">📱</span><span class="txt"><span class="k" data-i18n="contact_phone">Teléfono</span><br><span class="v">+54 9 3492 32‑2894</span></span>
-        </a>
+        <div><span class="k">LinkedIn</span><a class="link" href="https://www.linkedin.com/in/agust%C3%ADn-farber" target="_blank" rel="noopener">agustín-farber</a></div>
+        <div><span class="k">GitHub</span><a class="link" href="https://github.com/agusfarber" target="_blank" rel="noopener">agusfarber</a></div>
+        <div><span class="k" data-i18n="contact_phone">Teléfono</span><a class="link" href="tel:+5493492322894">+54 9 3492 32-2894</a></div>
       </div>
     </div>
   </section>
-
-  <footer class="wrap">
-    <div class="footer-row">
-      <span data-i18n="footer_copy">© 2026 Agustín Farber — Todos los derechos reservados.</span>
-      <span>Argentina · Austria</span>
-    </div>
-  </footer>
-
 </main>
+<footer><div class="wrap footer-row"><span data-i18n="footer_copy">© 2026 Agustín Farber — Todos los derechos reservados.</span><span data-i18n="footer_loc">San Francisco, Córdoba, Argentina</span></div></footer>
 
 <script>
   const I18N = {
-    es: {
-      page_title: "Agustín Farber — Ingeniero en Sistemas | Desarrollador Full Stack",
-      page_desc: "Portfolio de Agustín Farber, Ingeniero en Sistemas de Información y desarrollador Full Stack. Proyectos, experiencia y contacto.",
-      brand_aria: "Inicio",
-      lang_aria: "Cambiar idioma",
-      menu_aria: "Abrir menú",
-      nav_about: "Sobre mí",
-      nav_experience: "Experiencia",
-      nav_edu: "Formación",
-      nav_projects: "Proyectos",
-      nav_skills: "Skills",
-      nav_contact: "Contacto",
-      cv_btn: "Currículum ↓",
-      hero_title: "Hola, soy<br><span class=\"grad-text\">Agustín Farber</span>.",
-      hero_sub: "Ingeniero en Sistemas de Información y Desarrollador Full Stack. Construyo productos web y móviles de punta a punta, desde la arquitectura hasta la experiencia final del usuario.",
-      cta_projects: "Ver proyectos",
-      cta_talk: "Hablemos",
-      about_eyebrow: "Sobre mí",
-      about_title: "Construyendo software con foco en resultados reales",
-      about_p1: "Soy desarrollador <strong>Full Stack</strong> con más de 2 años de experiencia en desarrollo de software, combinando experiencia profesional y proyectos propios. Desarrollo aplicaciones web y móviles, incluyendo apps que controlan hardware por <strong>Bluetooth</strong>. Trabajé en remoto para una empresa de México, desarrollando para clientes de distintos países y participando en todo el ciclo de desarrollo.",
-      about_p2: "Me adapto rápido a nuevos stacks, trabajo con metodologías ágiles y priorizo un código mantenible. Soy <strong>Ingeniero en Sistemas de Información</strong> por la UTN, lo que me da una mirada más amplia sobre procesos y arquitectura, además del código.",
-      about_p3: "Busco seguir creciendo dentro de un equipo de desarrollo donde pueda aportar mi experiencia y asumir nuevos desafíos técnicos.",
-      fact_edu: "Formación",
-      fact_edu_v: "Ingeniero en Sistemas — UTN",
-      fact_grad: "Egreso",
-      fact_lang: "Idiomas",
-      fact_lang_v: "Español nativo · Inglés intermedio/avanzado",
-      fact_cit: "Ciudadanía",
-      fact_cit_v: "Argentina · Austria (UE)",
-      exp_eyebrow: "Trayectoria",
-      exp_title: "Experiencia",
-      exp1_role: "Desarrollador Full Stack",
-      exp1_loc: "México · En remoto · Jornada parcial",
-      exp2_loc: "San Francisco, Córdoba · En remoto · Profesional independiente",
-      exp1_desc: "Desarrollo de apps web y móviles para clientes extranjeros, bajo metodologías ágiles (Scrum/Jira), participando en todo el ciclo: requerimientos, implementación y seguimiento.",
-      exp2_role: "Desarrollador Web",
-      exp2_desc: "Refactorización y optimización de un sitio en WordPress (PHP, JavaScript, MySQL): nuevas funcionalidades, mejoras de rendimiento y UX/UI, y resolución de errores en frontend y backend.",
-      exp3_loc: "Idaho Springs, Colorado · Presencial · Jornada completa",
-      exp3_desc: "Atención al cliente en un entorno 100% en inglés, dentro de un equipo multicultural — organización, rapidez y resolución bajo presión.",
-      exp4_date: "OCT 2026 — ACTUALIDAD",
-      exp3_date: "DIC 2025 — ABR 2026",
-      exp2_date: "DIC 2024 — DIC 2025",
-      exp1_date: "JUN 2024 — JUN 2025",
-      exp4_role: "Desarrollador de Software",
-      exp4_loc: "San Francisco, Córdoba · Presencial · Jornada completa",
-      exp4_desc: "Desarrollo aplicaciones web y móviles que controlan los equipos de la empresa por Bluetooth, además de sus sitios web. Asesoro a clientes sobre el uso de la app y los equipos, y participo en decisiones de producto, proveedores y armado de hardware.",
-      proj_eyebrow: "Mi trabajo",
-      proj_title: "Proyecto destacado",
-      carousel_prev: "Imagen anterior",
-      carousel_next: "Imagen siguiente",
-      carousel_goto: "Ir a la imagen",
-      alum_img1_alt: "Login de Gestión de Alumbrado Público",
-      alum_tag: "Proyecto final de carrera · UTN · Mar 2025 – Sep 2026",
-      alum_title: "CIVORA — Gestión de Alumbrado Público",
-      alum_p1: "Como proyecto final de mi carrera, encaré un problema real de mi ciudad: la gestión del alumbrado público dependía de procesos manuales y dispersos, sin visibilidad clara de dónde estaban las luminarias ni su estado.",
-      alum_p2: "En equipo de dos desarrollamos CIVORA, una plataforma web que centraliza ese proceso y lo ubica en el mapa. La construimos en 8 sprints con Scrum, validando cada avance con los responsables municipales en las Sprint Reviews.",
-      alum_li1: "<strong>Geolocalización:</strong> luminarias y reclamos sobre un mapa interactivo (Google Maps, con Mapbox como respaldo).",
-      alum_li2: "<strong>Hojas de ruta optimizadas:</strong> ordena las reparaciones por prioridad y cercanía y estima los tiempos de cada salida.",
-      alum_li3: "<strong>Panel de indicadores y asistente:</strong> métricas del servicio para los supervisores y ayuda integrada para cada rol.",
-      alum_li4: "<strong>Stack:</strong> backend en CodeIgniter 4 (PHP), frontend en Vue.js y Bootstrap 5, base de datos MySQL.",
-      cald_tag: "Proyecto final · Coderhouse",
-      cald_desc: "Sitio web de un café-librería mágico ficticio inspirado en Harry Potter: carta, agenda de eventos, sección institucional y contacto. Proyecto final del curso de Desarrollo Web.",
-      edu_title: "Formación",
-      edu1_role: "Bachiller en Economía y Administración",
-      edu1_co: "E.E.S. Orientada Particular Incorporada N.º 8095",
-      edu1_desc: "Título de educación secundaria obtenido en la provincia de Santa Fe, Argentina. Expedido en dic. de 2020.",
-      edu1_view: "Título ↗",
-      edu4_role: "Ingeniero en Sistemas de Información",
-      edu4_desc: "Egresado en 2026.",
-      cert_title: "Certificados",
-      cert_view: "Certificado ↗",
-      cert5_when: "dic. 2025",
-      cert5_title: "Inglés Intermediate",
-      cert6_when: "ago. 2026",
-      cert6_title: "Desarrollo Web",
-      cert7_when: "oct. 2026",
-      cert7_title: "JavaScript",
-      pedido_tag: "Proyecto final · JavaScript",
-      pedido_desc: "Simulador de pedido para un café-librería ficticio. Es la entrega final de JavaScript en Coderhouse: ver la carta, elegir productos, modificar cantidades, calcular el total y confirmar el pedido.",
-      pedido_alt: "Simulador de Pedido — El Caldero Chorreante",
-      mesa_tag: "React",
-      mesa_desc: "Aplicación web para armar el set de un recital antes de subir al escenario. Ordenás los temas, la app suma el tiempo del venue, marca los saltos largos de tonalidad y dibuja la curva de energía.",
-      mesa_alt: "Mesa de Show",
-      cald_link: "Sitio en producción ↗",
-      skills_eyebrow: "Stack",
-      skills_title: "Tecnologías y herramientas",
-      skills_lang: "Lenguajes",
-      skills_lang_sub: "Las bases con las que construyo día a día.",
-      skills_fw: "Frameworks y librerías",
-      skills_fw_sub: "Con lo que armo el frontend y el backend.",
-      skills_api: "APIs y mapas",
-      skills_api_sub: "Servicios con los que integro geolocalización y datos.",
-      skills_db: "Bases de datos",
-      skills_db_sub: "Donde vive la información.",
-      skills_tools: "Herramientas",
-      skills_tools_sub: "Lo que uso para trabajar en equipo y entregar.",
-      contact_eyebrow: "Contacto",
-      contact_title: "Hablemos",
-      contact_p: "Estoy buscando nuevos desafíos y disponible para nuevas oportunidades. Si tenés un proyecto en mente, escribime.",
-      contact_email: "Correo",
-      contact_phone: "Teléfono",
-      footer_copy: "© 2026 Agustín Farber — Todos los derechos reservados."
+    "es": {
+      "page_title": "Agustín Farber — Ingeniero en Sistemas | Desarrollador Full Stack",
+      "page_desc": "Portfolio de Agustín Farber, Ingeniero en Sistemas de Información y desarrollador Full Stack. Proyectos, experiencia y contacto.",
+      "brand_aria": "Inicio",
+      "lang_aria": "Cambiar idioma",
+      "menu_aria": "Abrir menú",
+      "nav_about": "Sobre mí",
+      "nav_experience": "Experiencia",
+      "nav_edu": "Formación",
+      "nav_projects": "Proyectos",
+      "nav_skills": "Skills",
+      "nav_contact": "Contacto",
+      "cv_btn": "Currículum ↗",
+      "hero_title": "<span class=\"hi\">Hola, soy</span> <span class=\"l1\">Agustín</span> <span class=\"l2\">Farber</span>",
+      "hero_sub": "Ingeniero en Sistemas de Información y Desarrollador Full Stack. Construyo productos web y móviles de punta a punta, desde la arquitectura hasta la experiencia final del usuario.",
+      "cta_projects": "Ver proyectos",
+      "cta_talk": "Hablemos",
+      "about_title": "Construyendo software con foco en resultados reales",
+      "about_p1": "Soy desarrollador <strong>Full Stack</strong> con más de 2 años de experiencia en desarrollo de software, combinando experiencia profesional y proyectos propios. Desarrollo aplicaciones web y móviles, incluyendo apps que controlan hardware por <strong>Bluetooth</strong>. Trabajé en remoto para una empresa de México, desarrollando para clientes de distintos países y participando en todo el ciclo de desarrollo.",
+      "about_p2": "Me adapto rápido a nuevos stacks, trabajo con metodologías ágiles y priorizo un código mantenible. Soy <strong>Ingeniero en Sistemas de Información</strong> por la UTN, lo que me da una mirada más amplia sobre procesos y arquitectura, además del código.",
+      "about_p3": "Busco seguir creciendo dentro de un equipo de desarrollo donde pueda aportar mi experiencia y asumir nuevos desafíos técnicos.",
+      "fact_edu": "Formación",
+      "fact_edu_v": "Ingeniero en Sistemas de Información, UTN (2026)",
+      "fact_lang": "Idiomas",
+      "fact_lang_v": "Español nativo · Inglés intermedio/avanzado",
+      "fact_cit": "Ciudadanía",
+      "fact_cit_v": "Argentina y Austria. Habilitado para trabajar en la UE, sin visa",
+      "exp_title": "Experiencia",
+      "exp1_role": "Desarrollador Full Stack",
+      "exp1_loc": "México · En remoto · Jornada parcial",
+      "exp2_loc": "San Francisco, Córdoba · En remoto · Profesional independiente",
+      "exp1_desc": "Desarrollo de apps web y móviles para clientes internacionales, del análisis de requerimientos a la entrega y el seguimiento. Trabajo con Scrum y Jira, soporte técnico y acompañamiento a nuevos integrantes.",
+      "exp2_role": "Desarrollador Web",
+      "exp2_desc": "Desarrollo, refactorización y optimización de funciones en WordPress, con mejoras de rendimiento y UX. Resolución de errores en frontend y backend, con control de versiones en Git.",
+      "exp3_loc": "Idaho Springs, Colorado · Presencial · Jornada completa",
+      "exp3_desc": "Atención al cliente en un entorno 100% en inglés, dentro de un equipo multicultural — organización, rapidez y resolución bajo presión.",
+      "exp4_date": "Oct 2026 – Actualidad",
+      "exp3_date": "Dic 2025 – Abr 2026",
+      "exp2_date": "Dic 2024 – Dic 2025",
+      "exp1_date": "Jun 2024 – Jun 2025",
+      "exp4_role": "Desarrollador de Software",
+      "exp4_loc": "San Francisco, Córdoba · Presencial · Jornada completa",
+      "exp4_desc": "Desarrollo apps web y móviles que controlan los equipos de la empresa por Bluetooth, además de sus sitios web. Asesoro técnicamente a clientes, elaboro documentación y participo en decisiones de producto y proveedores, y en el armado de hardware.",
+      "proj_title": "Proyectos",
+      "carousel_prev": "Imagen anterior",
+      "carousel_next": "Imagen siguiente",
+      "carousel_goto": "Ir a la imagen",
+      "alum_img1_alt": "Login de Gestión de Alumbrado Público",
+      "alum_tag": "Proyecto final de carrera · UTN · Mar 2025 – Sep 2026",
+      "alum_title": "CIVORA — Gestión de Alumbrado Público",
+      "alum_p1": "Plataforma web para la Municipalidad de San Francisco (Córdoba). La gestión del alumbrado público dependía de procesos manuales y dispersos, sin visibilidad clara de dónde estaban las luminarias ni su estado.",
+      "alum_p2": "En equipo de dos desarrollamos CIVORA, una plataforma web que centraliza ese proceso y lo ubica en el mapa. La construimos en 8 sprints con Scrum, validando cada avance con los responsables municipales en las Sprint Reviews.",
+      "alum_li1": "<strong>Geolocalización:</strong> luminarias y reclamos sobre un mapa interactivo (Google Maps, con Mapbox como respaldo).",
+      "alum_li2": "<strong>Hojas de ruta optimizadas:</strong> ordena las reparaciones por prioridad y cercanía y estima los tiempos de cada salida.",
+      "alum_li3": "<strong>Panel de indicadores y asistente:</strong> métricas del servicio para los supervisores y ayuda integrada para cada rol.",
+      "alum_li4": "<strong>Stack:</strong> backend en CodeIgniter 4 (PHP), frontend en Vue.js y Bootstrap 5, base de datos MySQL.",
+      "cald_tag": "Proyecto final · Coderhouse",
+      "cald_desc": "Sitio web de un café-librería mágico ficticio inspirado en Harry Potter: carta, agenda de eventos, sección institucional y contacto. Proyecto final del curso de Desarrollo Web.",
+      "edu_title": "Formación",
+      "edu1_role": "Bachiller en Economía y Administración",
+      "edu1_co": "E.E.S. Orientada Particular Incorporada N.º 8095",
+      "edu1_desc": "Título de educación secundaria obtenido en la provincia de Santa Fe, Argentina. Expedido en dic. de 2020.",
+      "edu1_view": "Título ↗",
+      "edu4_role": "Ingeniero en Sistemas de Información",
+      "edu4_desc": "Facultad Regional San Francisco",
+      "cert_title": "Certificados",
+      "cert_view": "Certificado ↗",
+      "cert5_when": "dic. 2025",
+      "cert5_title": "Inglés Intermediate",
+      "cert6_when": "ago. 2026",
+      "cert6_title": "Desarrollo Web",
+      "cert7_when": "oct. 2026",
+      "cert7_title": "JavaScript",
+      "pedido_tag": "Proyecto final · JavaScript",
+      "pedido_desc": "Simulador de pedido para un café-librería ficticio. Es la entrega final de JavaScript en Coderhouse: ver la carta, elegir productos, modificar cantidades, calcular el total y confirmar el pedido.",
+      "mesa_tag": "React",
+      "mesa_desc": "Aplicación web para armar el set de un recital antes de subir al escenario. Ordenás los temas, la app suma el tiempo del venue, marca los saltos largos de tonalidad y dibuja la curva de energía.",
+      "cald_link": "Sitio en producción ↗",
+      "skills_title": "Tecnologías y herramientas",
+      "skills_lang": "Lenguajes",
+      "skills_fw": "Frameworks y librerías",
+      "skills_api": "APIs y mapas",
+      "skills_db": "Bases de datos",
+      "skills_tools": "Herramientas",
+      "contact_title": "Hablemos",
+      "contact_p": "Estoy buscando nuevos desafíos y disponible para nuevas oportunidades. Si tenés un proyecto en mente, escribime.",
+      "contact_phone": "Teléfono",
+      "footer_copy": "© 2026 Agustín Farber — Todos los derechos reservados.",
+      "photo_alt": "Agustín Farber, de abrigo negro y gorra, mirando hacia arriba en una calle de la ciudad",
+      "edu4_co": "Universidad Tecnológica Nacional",
+      "fact_loc": "Ubicación",
+      "city_aria": "Mapa interactivo con luminarias y ruta de reparación",
+      "city_add": "Reportar otra",
+      "city_go": "Enviar cuadrilla",
+      "city_many": "luminarias reportadas",
+      "city_one": "luminaria reportada",
+      "city_len": "ruta de",
+      "city_blocks": "cuadras",
+      "city_none": "Tocá una luminaria para reportarla",
+      "city_busy": "Cuadrilla en camino…",
+      "city_done": "Todo encendido. Tocá otra luminaria para reportarla",
+      "city_note": "Tocá las luminarias para reportarlas y mirá cómo se recalcula la ruta. Es una demo simplificada que hice para este portfolio, no el sistema real.",
+      "filter_aria": "Filtrar tecnologías por dónde las usé",
+      "filter_all": "Todas",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "copy_fail": "No se pudo copiar",
+      "footer_loc": "San Francisco, Córdoba, Argentina",
+      "theme_aria": "Modo claro"
     },
-    en: {
-      page_title: "Agustín Farber — Information Systems Engineer | Full Stack Developer",
-      page_desc: "Portfolio of Agustín Farber, Information Systems Engineer and Full Stack developer. Projects, experience, and contact.",
-      brand_aria: "Home",
-      lang_aria: "Change language",
-      menu_aria: "Open menu",
-      nav_about: "About",
-      nav_experience: "Experience",
-      nav_edu: "Education",
-      nav_projects: "Projects",
-      nav_skills: "Skills",
-      nav_contact: "Contact",
-      cv_btn: "Resume ↓",
-      hero_title: "Hi, I'm<br><span class=\"grad-text\">Agustín Farber</span>.",
-      hero_sub: "Information Systems Engineer and Full Stack Developer. I build web and mobile products end to end, from architecture to the final user experience.",
-      cta_projects: "View projects",
-      cta_talk: "Let's talk",
-      about_eyebrow: "About",
-      about_title: "Building software focused on real results",
-      about_p1: "I'm a <strong>Full Stack</strong> developer with over 2 years of experience in software development, combining professional experience and personal projects. I build web and mobile applications, including apps that control hardware via <strong>Bluetooth</strong>. I have worked remotely for a company based in Mexico, building for clients from different countries and contributing across the full development lifecycle.",
-      about_p2: "I adapt quickly to new stacks, work with Agile methodologies and prioritize maintainable code. I'm an <strong>Information Systems Engineer</strong> from UTN, which gives me a broader view of processes and architecture, beyond the code.",
-      about_p3: "I'm looking to keep growing inside a development team where I can contribute my experience and take on new technical challenges.",
-      fact_edu: "Education",
-      fact_edu_v: "Information Systems Engineer — UTN",
-      fact_grad: "Graduated",
-      fact_lang: "Languages",
-      fact_lang_v: "Spanish native · English intermediate/advanced",
-      fact_cit: "Citizenship",
-      fact_cit_v: "Argentina · Austria (EU work authorization)",
-      exp_eyebrow: "Career",
-      exp_title: "Experience",
-      exp1_role: "Full Stack Developer",
-      exp1_loc: "Mexico · Remote · Part-time",
-      exp2_loc: "San Francisco, Córdoba · Remote · Self-employed",
-      exp1_desc: "Development of web and mobile apps for international clients, under agile methods (Scrum/Jira), taking part in the full cycle: requirements, implementation, and follow-up.",
-      exp2_role: "Web Developer",
-      exp2_desc: "Refactoring and optimization of a WordPress site (PHP, JavaScript, MySQL): new features, performance and UX/UI improvements, and frontend and backend bug fixes.",
-      exp3_loc: "Idaho Springs, Colorado · On-site · Full-time",
-      exp3_desc: "Customer service in a fully English-speaking environment, within a multicultural team — organization, speed, and problem-solving under pressure.",
-      exp4_date: "OCT 2026 — PRESENT",
-      exp3_date: "DEC 2025 — APR 2026",
-      exp2_date: "DEC 2024 — DEC 2025",
-      exp1_date: "JUN 2024 — JUN 2025",
-      exp4_role: "Software Developer",
-      exp4_loc: "San Francisco, Córdoba · On-site · Full-time",
-      exp4_desc: "I develop web and mobile applications that control the company's devices via Bluetooth, as well as its websites. I guide clients on using the app and devices, and take part in product, supplier and hardware assembly decisions.",
-      proj_eyebrow: "My work",
-      proj_title: "Featured project",
-      carousel_prev: "Previous image",
-      carousel_next: "Next image",
-      carousel_goto: "Go to image",
-      alum_img1_alt: "Public Lighting Management login screen",
-      alum_tag: "Degree capstone · UTN · Mar 2025 – Sep 2026",
-      alum_title: "CIVORA — Public Lighting Management",
-      alum_p1: "As my degree capstone, I took on a real problem in my city: public lighting management relied on manual, scattered processes, with no clear view of where the fixtures were or their status.",
-      alum_p2: "As a two-person team we built CIVORA, a web platform that centralizes that process and places it on a map. We built it over 8 Scrum sprints, validating every increment with municipal stakeholders at each Sprint Review.",
-      alum_li1: "<strong>Geolocation:</strong> streetlights and complaints on an interactive map (Google Maps, with Mapbox as fallback).",
-      alum_li2: "<strong>Optimized repair routes:</strong> orders repairs by priority and proximity and estimates each trip's time.",
-      alum_li3: "<strong>Metrics dashboard and assistant:</strong> service metrics for supervisors and built-in help for each role.",
-      alum_li4: "<strong>Stack:</strong> CodeIgniter 4 (PHP) backend, Vue.js and Bootstrap 5 frontend, MySQL database.",
-      cald_tag: "Final project · Coderhouse",
-      cald_desc: "Website for a fictional magic café-bookstore inspired by Harry Potter: menu, events calendar, about section, and contact. Final project for the Web Development course.",
-      edu_title: "Education",
-      edu1_role: "High school diploma in Economics and Administration",
-      edu1_co: "E.E.S. Orientada Particular Incorporada N.º 8095",
-      edu1_desc: "High school diploma earned in the province of Santa Fe, Argentina. Issued Dec 2020.",
-      edu1_view: "Diploma ↗",
-      edu4_role: "Information Systems Engineer",
-      edu4_desc: "Graduated in 2026.",
-      cert_title: "Certificates",
-      cert_view: "Certificate ↗",
-      cert5_when: "Dec 2025",
-      cert5_title: "English Intermediate",
-      cert6_when: "Aug 2026",
-      cert6_title: "Web Development",
-      cert7_when: "Oct 2026",
-      cert7_title: "JavaScript",
-      pedido_tag: "Final project · JavaScript",
-      pedido_desc: "Order simulator for a fictional café-bookstore. Final JavaScript project at Coderhouse: browse the menu, pick products, change quantities, calculate the total, and confirm the order.",
-      pedido_alt: "Order simulator — El Caldero Chorreante",
-      mesa_tag: "React",
-      mesa_desc: "Web app for building a concert setlist before going on stage. It orders the songs, adds up the venue time, flags long key changes, and draws the energy curve.",
-      mesa_alt: "Mesa de Show",
-      cald_link: "Live site ↗",
-      skills_eyebrow: "Stack",
-      skills_title: "Technologies and tools",
-      skills_lang: "Languages",
-      skills_lang_sub: "The foundations I build with every day.",
-      skills_fw: "Frameworks and libraries",
-      skills_fw_sub: "What I use to build the frontend and backend.",
-      skills_api: "APIs and maps",
-      skills_api_sub: "Services I use to integrate geolocation and data.",
-      skills_db: "Databases",
-      skills_db_sub: "Where the information lives.",
-      skills_tools: "Tools",
-      skills_tools_sub: "What I use to work with a team and ship.",
-      contact_eyebrow: "Contact",
-      contact_title: "Let's talk",
-      contact_p: "I'm looking for new challenges and open to new opportunities. If you have a project in mind, get in touch.",
-      contact_email: "Email",
-      contact_phone: "Phone",
-      footer_copy: "© 2026 Agustín Farber — All rights reserved."
+    "en": {
+      "page_title": "Agustín Farber — Information Systems Engineer | Full Stack Developer",
+      "page_desc": "Portfolio of Agustín Farber, Information Systems Engineer and Full Stack developer. Projects, experience, and contact.",
+      "brand_aria": "Home",
+      "lang_aria": "Change language",
+      "menu_aria": "Open menu",
+      "nav_about": "About",
+      "nav_experience": "Experience",
+      "nav_edu": "Education",
+      "nav_projects": "Projects",
+      "nav_skills": "Skills",
+      "nav_contact": "Contact",
+      "cv_btn": "Resume ↗",
+      "hero_title": "<span class=\"hi\">Hi, I'm</span> <span class=\"l1\">Agustín</span> <span class=\"l2\">Farber</span>",
+      "hero_sub": "Information Systems Engineer and Full Stack Developer. I build web and mobile products end to end, from architecture to the final user experience.",
+      "cta_projects": "View projects",
+      "cta_talk": "Let's talk",
+      "about_title": "Building software focused on real results",
+      "about_p1": "I'm a <strong>Full Stack</strong> developer with over 2 years of experience in software development, combining professional experience and personal projects. I build web and mobile applications, including apps that control hardware via <strong>Bluetooth</strong>. I have worked remotely for a company based in Mexico, building for clients from different countries and contributing across the full development lifecycle.",
+      "about_p2": "I adapt quickly to new stacks, work with Agile methodologies and prioritize maintainable code. I'm an <strong>Information Systems Engineer</strong> from UTN, which gives me a broader view of processes and architecture, beyond the code.",
+      "about_p3": "I'm looking to keep growing inside a development team where I can contribute my experience and take on new technical challenges.",
+      "fact_edu": "Education",
+      "fact_edu_v": "Information Systems Engineer, UTN (2026)",
+      "fact_lang": "Languages",
+      "fact_lang_v": "Spanish native · English intermediate/advanced",
+      "fact_cit": "Citizenship",
+      "fact_cit_v": "Argentina and Austria. Full EU work authorization, no visa sponsorship needed",
+      "exp_title": "Experience",
+      "exp1_role": "Full Stack Developer",
+      "exp1_loc": "Mexico · Remote · Part-time",
+      "exp2_loc": "San Francisco, Córdoba · Remote · Self-employed",
+      "exp1_desc": "Built web and mobile apps for international clients, from requirements analysis to delivery and follow-up. Worked with Scrum and Jira, provided technical support and helped onboard new team members.",
+      "exp2_role": "Web Developer",
+      "exp2_desc": "Developed, refactored and optimized WordPress features, improving performance and UX. Fixed frontend and backend issues, managing changes with Git version control.",
+      "exp3_loc": "Idaho Springs, Colorado · On-site · Full-time",
+      "exp3_desc": "Customer service in a fully English-speaking environment, within a multicultural team — organization, speed, and problem-solving under pressure.",
+      "exp4_date": "Oct 2026 – Present",
+      "exp3_date": "Dec 2025 – Apr 2026",
+      "exp2_date": "Dec 2024 – Dec 2025",
+      "exp1_date": "Jun 2024 – Jun 2025",
+      "exp4_role": "Software Developer",
+      "exp4_loc": "San Francisco, Córdoba · On-site · Full-time",
+      "exp4_desc": "I develop web and mobile apps that control the company's devices via Bluetooth, plus its websites. I provide technical guidance to clients, write documentation, take part in product and supplier decisions, and support hardware assembly.",
+      "proj_title": "Projects",
+      "carousel_prev": "Previous image",
+      "carousel_next": "Next image",
+      "carousel_goto": "Go to image",
+      "alum_img1_alt": "Public Lighting Management login screen",
+      "alum_tag": "Degree capstone · UTN · Mar 2025 – Sep 2026",
+      "alum_title": "CIVORA — Public Lighting Management",
+      "alum_p1": "Web platform for the Municipality of San Francisco (Córdoba, Argentina). Public lighting management relied on manual, scattered processes, with no clear view of where the streetlights were or their status.",
+      "alum_p2": "As a two-person team we built CIVORA, a web platform that centralizes that process and places it on a map. We built it over 8 Scrum sprints, validating every increment with municipal stakeholders at each Sprint Review.",
+      "alum_li1": "<strong>Geolocation:</strong> streetlights and complaints on an interactive map (Google Maps, with Mapbox as fallback).",
+      "alum_li2": "<strong>Optimized repair routes:</strong> orders repairs by priority and proximity and estimates each trip's time.",
+      "alum_li3": "<strong>Metrics dashboard and assistant:</strong> service metrics for supervisors and built-in help for each role.",
+      "alum_li4": "<strong>Stack:</strong> CodeIgniter 4 (PHP) backend, Vue.js and Bootstrap 5 frontend, MySQL database.",
+      "cald_tag": "Final project · Coderhouse",
+      "cald_desc": "Website for a fictional magic café-bookstore inspired by Harry Potter: menu, events calendar, about section, and contact. Final project for the Web Development course.",
+      "edu_title": "Education",
+      "edu1_role": "High school diploma in Economics and Administration",
+      "edu1_co": "E.E.S. Orientada Particular Incorporada N.º 8095",
+      "edu1_desc": "High school diploma earned in the province of Santa Fe, Argentina. Issued Dec 2020.",
+      "edu1_view": "Diploma ↗",
+      "edu4_role": "Information Systems Engineer",
+      "edu4_desc": "San Francisco Regional School",
+      "cert_title": "Certificates",
+      "cert_view": "Certificate ↗",
+      "cert5_when": "Dec 2025",
+      "cert5_title": "English Intermediate",
+      "cert6_when": "Aug 2026",
+      "cert6_title": "Web Development",
+      "cert7_when": "Oct 2026",
+      "cert7_title": "JavaScript",
+      "pedido_tag": "Final project · JavaScript",
+      "pedido_desc": "Order simulator for a fictional café-bookstore. Final JavaScript project at Coderhouse: browse the menu, pick products, change quantities, calculate the total, and confirm the order.",
+      "mesa_tag": "React",
+      "mesa_desc": "Web app for building a concert setlist before going on stage. It orders the songs, adds up the venue time, flags long key changes, and draws the energy curve.",
+      "cald_link": "Live site ↗",
+      "skills_title": "Technologies and tools",
+      "skills_lang": "Languages",
+      "skills_fw": "Frameworks and libraries",
+      "skills_api": "APIs and maps",
+      "skills_db": "Databases",
+      "skills_tools": "Tools",
+      "contact_title": "Let's talk",
+      "contact_p": "I'm looking for new challenges and open to new opportunities. If you have a project in mind, get in touch.",
+      "contact_phone": "Phone",
+      "footer_copy": "© 2026 Agustín Farber — All rights reserved.",
+      "photo_alt": "Agustín Farber, in a black coat and cap, looking up on a city street",
+      "edu4_co": "Universidad Tecnológica Nacional",
+      "fact_loc": "Location",
+      "city_aria": "Interactive map with streetlights and a repair route",
+      "city_add": "Report another",
+      "city_go": "Send crew",
+      "city_many": "streetlights reported",
+      "city_one": "streetlight reported",
+      "city_len": "route:",
+      "city_blocks": "blocks",
+      "city_none": "Tap a streetlight to report it",
+      "city_busy": "Crew on the way…",
+      "city_done": "All lights on. Tap another streetlight to report it",
+      "city_note": "Tap streetlights to report them and watch the route update. This is a simplified demo I made for this portfolio, not the real system.",
+      "filter_aria": "Filter technologies by where I used them",
+      "filter_all": "All",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copy_fail": "Couldn't copy",
+      "footer_loc": "San Francisco, Córdoba, Argentina",
+      "theme_aria": "Light mode"
     }
   };
 
   const langBtn = document.getElementById('langToggle');
+  let onLang = () => {};
   let currentLang = localStorage.getItem('lang') === 'en' ? 'en' : 'es';
 
   function applyLang(lang){
@@ -861,59 +833,383 @@
     const cvBtn = document.querySelector('.cv-btn');
     if (lang === 'en'){
       cvBtn.href = './assets/cv/CV_EN-Agustin_Farber.pdf';
-      cvBtn.setAttribute('download', 'CV_Agustin_Farber_EN.pdf');
     } else {
       cvBtn.href = './assets/cv/CV_ES-Agustin_Farber.pdf';
-      cvBtn.setAttribute('download', 'CV_Agustin_Farber.pdf');
     }
     localStorage.setItem('lang', lang);
+    onLang();
   }
 
   langBtn.addEventListener('click', (e) => {
     const choice = e.target.closest('[data-set]');
-    applyLang(choice ? choice.dataset.set : (currentLang === 'es' ? 'en' : 'es'));
+    changeLang(choice ? choice.dataset.set : (currentLang === 'es' ? 'en' : 'es'));
   });
   applyLang(currentLang);
 
-  const header = document.getElementById('siteHeader');
-  window.addEventListener('scroll', () => {
-    header.classList.toggle('scrolled', window.scrollY > 20);
+    /* ---------- Efectos ---------- */
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const t = k => I18N[currentLang][k];
+  const rnd = a => a[Math.random() * a.length | 0];
+
+  const header = $('#siteHeader'), toggle = $('#navToggle');
+  const setMenu = o => { header.classList.toggle('open', o); toggle.setAttribute('aria-expanded', o); };
+  toggle.addEventListener('click', () => setMenu(!header.classList.contains('open')));
+  $$('#navLinks a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  function onView(el, fn, margin = '0px 0px -15% 0px'){
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)){ io.disconnect(); fn(el); } }, {rootMargin: margin});
+    io.observe(el);
+  }
+
+  /* Modo claro / oscuro: el cambio se abre en círculo desde el botón */
+  const root = document.documentElement, themeBtn = $('#theme');
+  const isLight = () => root.dataset.theme === 'light';
+  function syncTheme(){ themeBtn.setAttribute('aria-pressed', isLight()); $('meta[name=theme-color]').content = isLight() ? '#FAF9FE' : '#0B0A14'; }
+  function swapTheme(){
+    if (isLight()) delete root.dataset.theme; else root.dataset.theme = 'light';
+    try { localStorage.setItem('theme', isLight() ? 'light' : 'dark'); } catch (e) {}
+    syncTheme();
+    if (calm) dispatchEvent(new Event('scroll'));
+  }
+  themeBtn.addEventListener('click', () => {
+    if (calm || !document.startViewTransition) return swapTheme();
+    const b = themeBtn.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+    const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(swapTheme).ready.then(() => root.animate(
+      {clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${R}px at ${x}px ${y}px)`]},
+      {duration: 650, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)'})).catch(() => {});
   });
-  const toggle = document.getElementById('navToggle');
-  const links = document.querySelector('.navlinks');
-  toggle.addEventListener('click', () => {
-    const open = links.style.display === 'flex';
-    links.style.cssText = open ? '' : 'display:flex;position:fixed;top:70px;left:16px;right:16px;background:#0D0D18;flex-direction:column;border-radius:16px;padding:14px;gap:6px;border:1px solid #242440;';
+  syncTheme();
+
+  /* Cambio de idioma: los textos a la vista salen y entran en cascada, y una onda mueve los puntos */
+  let ripple = null, swapping = false;
+  /* también los textos que son iguales en los dos idiomas, para que todo se mueva junto */
+  const TEXTS = '[data-i18n], [data-i18n-html], .co, .date, .stack, .job h3, .proj h3, .filters button, .sk-row li, .mail a, .contact-links .k, .contact-links a, #cityOut';
+  async function changeLang(lang){
+    if (swapping || lang === currentLang) return;
+    if (calm) return applyLang(lang);
+    swapping = true;
+    const seen = () => $$(TEXTS).map(el => ({el, b: el.getBoundingClientRect()})).filter(o => o.b.height && o.b.bottom > 0 && o.b.top < innerHeight);
+    const wait = o => clamp(o.b.top / innerHeight) * 220;
+    const b = langBtn.getBoundingClientRect();
+    ripple = {x: b.left + b.width / 2, y: b.top + b.height / 2, t: performance.now()};
+    const old = seen();
+    const outs = old.map(o => o.el.animate([{}, {opacity: 0, transform: 'translateY(-10px)', filter: 'blur(5px)'}], {duration: 190, delay: wait(o), easing: 'ease-in', fill: 'forwards'}));
+    try { await Promise.all(outs.map(a => a.finished)); } catch (e) {}
+    /* el texto cambia de largo: se mantiene quieto lo que se estaba leyendo */
+    const gap = o => Math.abs(o.b.top - innerHeight * .3);
+    const pin = old.filter(o => !o.el.closest('header')).sort((m, n) => gap(m) - gap(n))[0];
+    const y0 = pin && pin.el.getBoundingClientRect().top + 10; /* +10: lo que lo subió la animación de salida */
+    root.style.overflowAnchor = 'none';
+    applyLang(lang);
+    outs.forEach(a => a.cancel());
+    if (pin && scrollY > 4) scrollBy({top: pin.el.getBoundingClientRect().top - y0, behavior: 'instant'});
+    const ins = seen().map(o => o.el.animate([{opacity: 0, transform: 'translateY(14px)', filter: 'blur(5px)'}, {}], {duration: 420, delay: wait(o), easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards'}));
+    requestAnimationFrame(() => root.style.overflowAnchor = '');
+    try { await Promise.all(ins.map(a => a.finished)); } catch (e) {}
+    swapping = false;
+  }
+
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = x => x * x * (3 - 2 * x);
+
+  /* Textos partidos en palabras: títulos que suben y párrafos que se iluminan al leer */
+  let reads = [];
+  function splitText(){
+    $$('.split').forEach(el => {
+      const words = el.textContent.trim().split(/\s+/);
+      el.innerHTML = words.map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' ');
+    });
+    $$('.about-txt p').forEach(p => {
+      const walk = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), texts = [];
+      while (walk.nextNode()) texts.push(walk.currentNode);
+      texts.forEach(n => {
+        const f = document.createDocumentFragment();
+        n.data.split(/(\s+)/).forEach(x => {
+          if (!x.trim()) return f.append(x);
+          const e = document.createElement('span'); e.className = 'rd'; e.textContent = x; f.append(e);
+        });
+        n.replaceWith(f);
+      });
+    });
+    reads = $$('.rd');
+  }
+  if (!calm) splitText();
+  if (!calm) $$('.split').forEach(el => onView(el, e => e.classList.add('in'), '0px 0px -2% 0px'));
+  $$('.sk-row').forEach(row => {
+    $$('li', row).forEach((li, i) => li.style.setProperty('--i', i));
+    onView(row, e => { e.classList.add('in'); setTimeout(() => e.classList.add('done'), 1200); }, '0px 0px -10% 0px');
+  });
+
+  /* Todo lo que avanza junto con el scroll */
+  const scrubs = $$('[data-p]'), projs = $$('.proj'), hero = $('#hero'), bar = $('#bar'), about = $('.about-txt');
+  if (calm) scrubs.forEach(e => e.style.setProperty('--p', 1));
+  function scrub(){
+    const vh = innerHeight, max = document.documentElement.scrollHeight - vh;
+    bar.style.transform = `scaleX(${max > 0 ? clamp(scrollY / max) : 0})`;
+    if (calm) return;
+    hero.style.setProperty('--out', clamp(scrollY / (vh * .8)));
+    /* medir primero y escribir después; el padre no está transformado, así no hay rebote */
+    const left = max - scrollY, tops = scrubs.map(e => {
+      let y = 0, n = e; while (n){ y += n.offsetTop; n = n.offsetParent; } return y - scrollY;
+    });
+    scrubs.forEach((e, i) => e.style.setProperty('--p', ease(left < 4 ? 1 : clamp((vh * .98 - tops[i]) / (vh * .3))).toFixed(3)));
+    const r = about.getBoundingClientRect(), q = clamp((vh * .82 - r.top) / (r.height + vh * .12)) * (reads.length + 8);
+    reads.forEach((w, i) => w.style.setProperty('--o', clamp((q - i) / 8).toFixed(2)));
+    if (innerWidth > 980) projs.forEach((p, i) => {
+      const nx = projs[i + 1]; if (!nx) return;
+      p.style.setProperty('--k', clamp(1 - (nx.getBoundingClientRect().top - 70) / (vh * .7)).toFixed(3));
+    });
+  }
+
+  /* Fondo: puntos y signos que flotan y, al llegar a cada sección, arman una figura */
+  (function field(){
+    const cv = $('#field'), c = cv.getContext('2d'), spots = $$('[data-shape]');
+    const SIGNS = ['{', '}', '<', '>', '/', ';', '( )', '=>', '#', '[ ]', '*', '&&', '+', '</>'];
+    const INK = [['#9D7BFF', '#D9CCFF', '#F4569B'], ['#5840DC', '#9B8AF0', '#CF2673']];
+    let W, H, P = [], shapes = [], mouse = null, raf = 0, last = 0;
+
+    const draw = {
+      braces(g, w, h){ g.font = `400 ${h * .92}px Figtree, sans-serif`; g.fillText('{', w * .1, h * .5); g.fillText('}', w * .9, h * .5); },
+      tag(g, w, h){ g.lineWidth = 15; g.beginPath(); g.moveTo(62,62); g.lineTo(18,120); g.lineTo(62,178); g.moveTo(178,62); g.lineTo(222,120); g.lineTo(178,178); g.moveTo(140,42); g.lineTo(100,198); g.stroke(); },
+      branch(g){ g.lineWidth = 11; g.beginPath(); g.moveTo(70,66); g.lineTo(70,174); g.moveTo(170,86); g.bezierCurveTo(170,140,70,120,70,174); g.stroke(); g.lineWidth = 12; [[70,42],[70,198],[170,62]].forEach(([x,y]) => { g.beginPath(); g.arc(x,y,21,0,7); g.stroke(); }); },
+      pin(g){ g.lineWidth = 13; g.beginPath(); g.moveTo(120,218); g.bezierCurveTo(60,150,44,124,44,96); g.arc(120,96,76,Math.PI,0); g.bezierCurveTo(196,124,180,150,120,218); g.stroke(); g.beginPath(); g.arc(120,96,26,0,7); g.stroke(); },
+      cube(g){ g.lineWidth = 11; g.beginPath(); [[120,22],[208,70],[208,170],[120,218],[32,170],[32,70]].forEach(([x,y],i) => i ? g.lineTo(x,y) : g.moveTo(x,y)); g.closePath(); g.moveTo(32,70); g.lineTo(120,120); g.lineTo(208,70); g.moveTo(120,120); g.lineTo(120,218); g.stroke(); },
+      pointer(g){ g.lineWidth = 13; g.beginPath(); [[60,28],[60,186],[98,150],[126,212],[154,199],[126,139],[180,139]].forEach(([x,y],i) => i ? g.lineTo(x,y) : g.moveTo(x,y)); g.closePath(); g.stroke(); }
+    };
+    function sample(name, n){
+      const w = name === 'braces' ? 360 : 240, h = 240, o = document.createElement('canvas'); o.width = w; o.height = h;
+      const g = o.getContext('2d', {willReadFrequently: true}); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = g.lineCap = 'round';
+      g.fillStyle = g.strokeStyle = '#fff'; draw[name](g, w, h);
+      const d = g.getImageData(0, 0, w, h).data, pts = [];
+      for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) if (d[(y * w + x) * 4 + 3] > 128) pts.push([x / w - .5, y / h - .5]);
+      for (let i = pts.length - 1; i > 0; i--){ const j = Math.random() * (i + 1) | 0; [pts[i], pts[j]] = [pts[j], pts[i]]; }
+      return Array.from({length: n}, (_, i) => pts[i % pts.length]);
+    }
+    function size(){
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function init(){
+      size();
+      const n = W < 700 ? 300 : 560;
+      shapes = spots.map(s => sample(s.dataset.shape, n));
+      P = Array.from({length: n}, (_, i) => {
+        const sign = i % (W < 700 ? 25 : 20) === 0;
+        return {u: Math.random(), v: Math.random(), z: .08 + Math.random() * .4, a: Math.random() * 6.3, s: .25 + Math.random() * .5,
+          r: .8 + Math.random() * 1.2, lag: Math.random() * .35, k: .07 + Math.random() * .08, x: Math.random() * W, y: Math.random() * H, py: null, f: 0,
+          sign: sign ? SIGNS[(i / 5 | 0) % SIGNS.length] : null, fs: 15 + Math.random() * 13, col: Math.random() < .12 ? 2 : Math.random() < .3 ? 1 : 0};
+      });
+    }
+    function frame(now){
+      raf = 0;
+      const dt = Math.min(3, last ? (now - last) / 16.7 : 1), T = calm ? 0 : now / 1000; last = now;
+      /* figura más cercana al centro de la pantalla */
+      let best = 0, form = 0, box = null;
+      spots.forEach((s, i) => {
+        const b = s.getBoundingClientRect(), mid = b.top + b.height / 2;
+        const off = i === 0 ? Math.max(0, H * .5 - mid) : Math.abs(mid - H * .45);
+        /* arriba se mantiene armada hasta que el título casi sale de pantalla */
+        const f = i > 0 && mid < H * .45 ? clamp((mid + 10) / 110) : 1 - clamp((off - H * .2) / (H * .34));
+        if (f > form){ form = f; best = i; box = b; }
+      });
+      c.clearRect(0, 0, W, H); c.textAlign = 'center'; c.textBaseline = 'middle';
+      const pts = shapes[best], light = isLight();
+      P.forEach((p, i) => {
+        const span = H + 120;
+        let dx = p.u * W + Math.sin(T * p.s * .5 + p.a) * 26;
+        let dy = (((p.v * span - scrollY * p.z + Math.cos(T * p.s * .4 + p.a) * 22) % span) + span) % span - 60;
+        if (p.py !== null && Math.abs(dy - p.py) > span / 2) p.y += dy - p.py;
+        p.py = dy;
+        const f = box ? ease(clamp(form * 1.35 - p.lag)) : 0;
+        if (f){
+          const w = box.width, h = box.height;
+          const tx = box.left + w * (.5 + pts[i][0]) + Math.sin(T * 1.1 + p.a) * 1.6, ty = box.top + h * (.5 + pts[i][1]) + Math.cos(T * .9 + p.a) * 1.6;
+          dx += (tx - dx) * f; dy += (ty - dy) * f;
+        }
+        if (mouse){
+          const mx = dx - mouse.x, my = dy - mouse.y, m = Math.hypot(mx, my);
+          if (m < 120 && m > 0){ const g = (1 - m / 120) * 46; dx += mx / m * g; dy += my / m * g; }
+        }
+        if (ripple){
+          const mx = dx - ripple.x, my = dy - ripple.y, m = Math.hypot(mx, my) || 1, q = 1 - Math.abs(m - (now - ripple.t) * 1.5) / 150;
+          if (q > 0){ const g = ease(q) * 70; dx += mx / m * g; dy += my / m * g; }
+        }
+        const k = calm ? 1 : 1 - Math.pow(1 - p.k - f * .08, dt);
+        p.x += (dx - p.x) * k; p.y += (dy - p.y) * k; p.f += (f - p.f) * (calm ? 1 : .1 * dt);
+        c.fillStyle = INK[+light][p.col];
+        if (p.sign && p.f < .95){
+          c.globalAlpha = (W < 700 ? .2 : .34) * (1 - p.f); c.font = `500 ${p.fs}px Figtree, sans-serif`;
+          c.save(); c.translate(p.x, p.y); c.rotate(Math.sin(T * p.s * .4 + p.a) * .35); c.fillText(p.sign, 0, 0); c.restore();
+        }
+        if (!p.sign || p.f > .05){
+          c.globalAlpha = p.sign ? p.f * .9 : .26 + p.f * .66;
+          c.beginPath(); c.arc(p.x, p.y, p.r * (1 + p.f * .25), 0, 7); c.fill();
+        }
+      });
+      c.globalAlpha = 1;
+      if (ripple && now - ripple.t > 2000) ripple = null;
+      if (!calm && !document.hidden) raf = requestAnimationFrame(frame);
+    }
+    const kick = () => { if (!raf){ last = 0; raf = requestAnimationFrame(frame); } };
+    document.fonts.load('400 200px Figtree').catch(() => {}).then(() => {
+      init(); kick();
+      let w = W; addEventListener('resize', () => { if (innerWidth !== w){ w = innerWidth; init(); } else size(); kick(); });
+      document.addEventListener('visibilitychange', kick);
+      if (calm) addEventListener('scroll', kick, {passive: true});
+      else if (matchMedia('(hover:hover)').matches){
+        addEventListener('pointermove', e => mouse = {x: e.clientX, y: e.clientY}, {passive: true});
+        document.documentElement.addEventListener('pointerleave', () => mouse = null);
+      }
+    });
+  })();
+
+  /* Experiencia: ramas que se dibujan con el scroll. DiarioSports corre en paralelo con TINegocios */
+  const log = $('#log'), svg = $('svg', log), NS = 'http://www.w3.org/2000/svg';
+  let nodes = [], lines = [], logH = 1;
+  const mk = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); parent.append(e); return e; };
+  function drawLog(){
+    const jobs = $$('.job', log), small = innerWidth <= 700, a = small ? 9 : 14, b = small ? 30 : 40;
+    const ys = jobs.map(j => j.offsetTop + $('.logo', j).offsetHeight / 2);
+    logH = log.offsetHeight; svg.innerHTML = ''; svg.setAttribute('width', b + 12); svg.setAttribute('height', logH);
+    const [, mc, di, ti] = ys, bend = 44, up = mc + 18, down = ti - 18;
+    const main = `M${a} ${ys[0]}V${logH}`;
+    const side = `M${a} ${up}C${a} ${up+bend*.6} ${b} ${up+bend*.4} ${b} ${up+bend}V${down-bend}C${b} ${down-bend*.4} ${a} ${down-bend*.6} ${a} ${down}`;
+    [main, side].forEach(d => mk('path', {d, class: 'base'}, svg));
+    lines = [[main, 'var(--amber)', ys[0], logH], [side, 'var(--coral)', up, down]].map(([d, stroke, y0, y1]) => {
+      const p = mk('path', {d, style: `stroke:${stroke}`, pathLength: 1, 'stroke-dasharray': '1 1'}, svg); return {p, y0, y1};
+    });
+    nodes = ys.map((y, i) => { const c = i === 2 ? 'var(--coral)' : 'var(--amber)'; return {y, e: mk('circle', {cx: i === 2 ? b : a, cy: y, r: 7, style: `color:${c};stroke:${c}`}, svg)}; });
+    onScroll();
+  }
+
+  const navA = $$('#navLinks a'), targets = navA.map(a => $(a.getAttribute('href')));
+  function onScroll(){
+    scrub();
+    header.classList.toggle('scrolled', scrollY > 20);
+    const y = calm ? 1e6 : innerHeight * .7 - log.getBoundingClientRect().top;
+    lines.forEach(l => l.p.setAttribute('stroke-dashoffset', 1 - Math.min(1, Math.max(0, (y - l.y0) / (l.y1 - l.y0)))));
+    lines.forEach(l => l.p.style.visibility = y > l.y0 ? 'visible' : 'hidden');
+    nodes.forEach(n => n.e.classList.toggle('on', y > n.y));
+    let on = -1; targets.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .4) on = i; });
+    navA.forEach((a, i) => a.classList.toggle('on', i === on));
+  }
+  addEventListener('scroll', onScroll, {passive: true});
+  new ResizeObserver(drawLog).observe(log);
+
+  /* Demo CIVORA: reportar luminarias y calcular la hoja de ruta */
+  const city = (function(){
+    const root = $('#city svg'), out = $('#cityOut'), add = $('#cityAdd'), go = $('#cityGo');
+    const mq = matchMedia('(max-width:700px)');
+    let lamps, xs, ys, route, truck, bad, tour, busy = false, done = false, run = 0, depot;
+    const dist = (a, b) => Math.abs(a.c - b.c) + Math.abs(a.r - b.r);
+    const len = o => o.reduce((s, n, i) => s + dist(n, o[(i + 1) % o.length]), 0);
+
+    function build(){
+      run++; busy = done = false; bad = new Set(); root.innerHTML = '';
+      const [w, h, nc, nr] = mq.matches ? [420, 460, 7, 8] : [1180, 470, 17, 7];
+      root.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      const j = [0, 5, -6, 4, -3, 7, -5, 2];
+      const axis = (n, size) => Array.from({length: n}, (_, i) => Math.round(size * (i + .5) / n + j[i % 8]));
+      xs = axis(nc, w); ys = axis(nr, h);
+      xs.forEach(x => mk('line', {x1: x, x2: x, y1: 0, y2: h, class: 'street'}, root));
+      ys.forEach(y => mk('line', {x1: 0, x2: w, y1: y, y2: y, class: 'street'}, root));
+      route = mk('path', {class: 'route', pathLength: 1, 'stroke-dasharray': '1 1'}, root);
+      depot = {c: nc >> 1, r: nr >> 1}; lamps = [];
+      for (let r = 0; r < nr; r++) for (let c = 0; c < nc; c++){
+        if (c === depot.c && r === depot.r) continue;
+        const g = mk('g', {class: 'lamp'}, root), p = {cx: xs[c], cy: ys[r]}, l = {c, r, g};
+        mk('circle', {...p, r: 13, class: 'halo'}, g); mk('circle', {...p, r: 4.5, class: 'bulb'}, g); mk('circle', {...p, r: 25, class: 'hit'}, g);
+        g.addEventListener('click', () => { if (!busy){ report(l, !bad.has(l)); plan(); } });
+        lamps.push(l);
+      }
+      mk('rect', {x: xs[depot.c] - 9, y: ys[depot.r] - 9, width: 18, height: 18, rx: 3, class: 'depot'}, root);
+      truck = mk('circle', {r: 8, class: 'truck', visibility: 'hidden'}, root);
+      (mq.matches ? [9, 19, 33, 44] : [5, 22, 47, 63, 80, 100]).forEach(i => report(lamps[i], true));
+      plan();
+    }
+    function report(l, on){ done = false; on ? bad.add(l) : bad.delete(l); l.g.classList.toggle('bad', on); l.g.classList.remove('fixed'); }
+
+    /* vecino más cercano + mejora 2-opt */
+    function plan(){
+      const left = [...bad]; tour = [depot];
+      while (left.length){
+        const at = tour[tour.length - 1]; let k = 0;
+        left.forEach((l, i) => { if (dist(at, l) < dist(at, left[k])) k = i; });
+        tour.push(left.splice(k, 1)[0]);
+      }
+      for (let better = true; better;){
+        better = false;
+        for (let i = 1; i < tour.length - 1; i++) for (let j = i + 1; j < tour.length; j++){
+          const alt = [...tour.slice(0, i), ...tour.slice(i, j + 1).reverse(), ...tour.slice(j + 1)];
+          if (len(alt) < len(tour)){ tour = alt; better = true; }
+        }
+      }
+      const d = bad.size ? `M${xs[depot.c]} ${ys[depot.r]}` + [...tour.slice(1), depot].map(n => `H${xs[n.c]}V${ys[n.r]}`).join('') : '';
+      route.setAttribute('d', d);
+      route.getAnimations().forEach(a => a.cancel());
+      if (d && !calm) route.animate([{strokeDashoffset: 1}, {strokeDashoffset: 0}], {duration: 900, easing: 'ease-out'});
+      label();
+    }
+    function label(){
+      const n = bad.size;
+      out.textContent = busy ? t('city_busy') : done ? t('city_done') : n ? `${n} ${t(n > 1 ? 'city_many' : 'city_one')} · ${t('city_len')} ${len(tour)} ${t('city_blocks')}` : t('city_none');
+      go.disabled = busy || !n; add.disabled = busy;
+    }
+    function fix(l){ bad.delete(l); l.g.classList.remove('bad'); l.g.classList.add('fixed'); }
+    function finish(){ busy = false; done = true; truck.setAttribute('visibility', 'hidden'); route.setAttribute('d', ''); label(); }
+    add.addEventListener('click', () => { const ok = lamps.filter(l => !bad.has(l)); if (ok.length){ report(rnd(ok), true); plan(); } });
+    go.addEventListener('click', () => {
+      if (calm){ [...bad].forEach(fix); return finish(); }
+      busy = true; label(); truck.setAttribute('visibility', 'visible');
+      /* largo real en px: getTotalLength no usa pathLength */
+      const id = ++run, L = route.getTotalLength(), dur = Math.min(9000, Math.max(2500, L * 3)), t0 = performance.now();
+      (function step(now){
+        if (id !== run) return;
+        const k = Math.max(0, Math.min(1, (now - t0) / dur)), p = route.getPointAtLength(k * L);
+        truck.setAttribute('cx', p.x); truck.setAttribute('cy', p.y);
+        route.setAttribute('stroke-dashoffset', -k);
+        bad.forEach(l => { if (Math.hypot(xs[l.c] - p.x, ys[l.r] - p.y) < 14) fix(l); });
+        if (k < 1) requestAnimationFrame(step);
+        else { [...bad].forEach(fix); route.removeAttribute('stroke-dashoffset'); finish(); }
+      })(t0);
+    });
+    mq.addEventListener('change', build);
+    build();
+    return {label};
+  })();
+
+  /* Skills filtrables por dónde las usé */
+  $$('#filters button').forEach(b => b.addEventListener('click', () => {
+    $$('#filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    $$('.sk-row li').forEach(li => li.classList.toggle('off', !!b.dataset.f && !li.dataset.u.split(' ').includes(b.dataset.f)));
+  }));
+
+  $('#copyMail').addEventListener('click', async e => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText('agustinfarber.ing@gmail.com'); b.textContent = t('copied'); }
+    catch (err) { b.textContent = t('copy_fail'); }
+    setTimeout(() => b.textContent = t('copy'), 1800);
   });
 
   function initCarousel(root){
-    const slides = [...root.querySelectorAll('.carousel-slide')];
-    const prev = root.querySelector('.carousel-btn.prev');
-    const next = root.querySelector('.carousel-btn.next');
-    const dotsWrap = root.querySelector('.carousel-dots');
-    if (slides.length < 2){
-      root.classList.add('is-single');
-      return;
-    }
+    const slides = $$('.carousel-slide', root), wrap = $('.carousel-dots', root);
+    if (slides.length < 2) return;
     root.classList.remove('is-single');
-    let i = slides.findIndex(s => s.classList.contains('is-active'));
-    if (i < 0) i = 0;
-    dotsWrap.innerHTML = slides.map((_, n) =>
-      `<button type="button" aria-label="${I18N[currentLang].carousel_goto} ${n + 1}"></button>`
-    ).join('');
-    const dots = [...dotsWrap.children];
-    const go = (n) => {
-      i = (n + slides.length) % slides.length;
-      slides.forEach((s, k) => s.classList.toggle('is-active', k === i));
-      dots.forEach((d, k) => d.classList.toggle('is-active', k === i));
-    };
-    go(i);
-    prev.addEventListener('click', () => go(i - 1));
-    next.addEventListener('click', () => go(i + 1));
-    dots.forEach((d, n) => d.addEventListener('click', () => go(n)));
+    let i = 0;
+    wrap.innerHTML = slides.map((_, n) => `<button type="button" aria-label="${t('carousel_goto')} ${n + 1}"></button>`).join('');
+    const dots = [...wrap.children];
+    const set = n => { i = (n + slides.length) % slides.length; [slides, dots].forEach(a => a.forEach((s, k) => s.classList.toggle('is-active', k === i))); };
+    set(0);
+    $('.prev', root).addEventListener('click', () => set(i - 1));
+    $('.next', root).addEventListener('click', () => set(i + 1));
+    dots.forEach((d, n) => d.addEventListener('click', () => set(n)));
   }
-  document.querySelectorAll('.carousel').forEach(initCarousel);
+  $$('.carousel').forEach(initCarousel);
+  onLang = () => { city.label(); if (!calm){ splitText(); scrub(); } };
 </script>
-
 </body>
 </html>
