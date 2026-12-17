@@ -344,7 +344,7 @@
     .feat-top h3{font-size:24px;}
     .sk-row{padding:20px 0;}
   }
-  @media (max-width:350px){.nav-end{gap:2px;}header nav{gap:6px;}.cv-btn{padding:9px 11px;}}
+  @media (max-width:350px){.nav-end{gap:2px;}header nav{gap:6px;}}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
     *,*::before,*::after{animation:none!important;transition:none!important;}
@@ -367,9 +367,7 @@
     </div>
     <div class="nav-end">
       <button class="lang-btn" id="langToggle" type="button" data-lang="es" data-i18n-aria="lang_aria" aria-label="Cambiar idioma"><span data-set="es">ES</span><span data-set="en">EN</span></button>
-      <button class="theme" id="theme" type="button" aria-pressed="false" data-i18n-aria="theme_aria" aria-label="Modo claro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></svg></button>
-      <a class="btn btn-primary btn-s cv-btn" href="./assets/cv/CV_ES-Agustin_Farber.pdf" target="_blank" rel="noopener" data-i18n="cv_btn">Currículum ↗</a>
-      <button class="navtoggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" data-i18n-aria="menu_aria" aria-label="Abrir menú">≡</button>
+      <button class="theme" id="theme" type="button" aria-pressed="false" data-i18n-aria="theme_aria" aria-label="Modo claro"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></svg></button>      <button class="navtoggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" data-i18n-aria="menu_aria" aria-label="Abrir menú">≡</button>
     </div>
   </nav>
 </header>
@@ -415,7 +413,7 @@
         <svg aria-hidden="true"></svg>
         <article class="job">
           <div class="job-h" data-p style="--dx:-50px"><img class="logo" src="./assets/logos-experiencia/logo-wontechgroup.jpg" alt=""><div><h3 data-i18n="exp4_role">Desarrollador de Software</h3><div class="co">Won Tech Group S.A.</div><div class="meta" data-i18n="exp4_loc">San Francisco, Córdoba · Presencial · Jornada completa</div><div class="date" data-i18n="exp4_date">Oct 2026 – Actualidad</div></div></div>
-          <div class="job-d" data-p style="--dx:70px"><p data-i18n="exp4_desc">Desarrollo apps web y móviles que controlan los equipos de la empresa por Bluetooth, además de sus sitios web. Asesoro técnicamente a clientes, elaboro documentación y participo en decisiones de producto y proveedores, y en el armado de hardware.</p><div class="stack"><span>TypeScript</span> <span>React</span> <span>Next.js</span> <span>Node.js</span> <span>PostgreSQL</span> <span>Docker</span> <span>AWS</span> <span>React Native</span></div></div>
+          <div class="job-d" data-p style="--dx:70px"><p data-i18n="exp4_desc">Desarrollo apps web y móviles que controlan los equipos de la empresa por Bluetooth, además de sus sitios web. Asesoro técnicamente a clientes, elaboro documentación y participo en decisiones de producto y proveedores, y en el armado de hardware.</p><div class="stack"><span>TypeScript</span> <span>Angular</span> <span>React</span> <span>Vue.js</span> <span>Next.js</span> <span>Node.js</span> <span>PostgreSQL</span> <span>Docker</span> <span>AWS</span> <span>React Native</span></div></div>
         </article>
         <article class="job">
           <div class="job-h" data-p style="--dx:-50px"><img class="logo" src="./assets/logos-experiencia/logo-mcdonalds.jpg" alt=""><div><h3>General Crew</h3><div class="co">McDonald's</div><div class="meta" data-i18n="exp3_loc">Idaho Springs, Colorado · Presencial · Jornada completa</div><div class="date" data-i18n="exp3_date">Dic 2025 – Abr 2026</div></div></div>
@@ -521,10 +519,11 @@
         <li data-u=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="" loading="lazy">C++</li>
       </ul></div>
       <div class="sk-row"><h3 data-i18n="skills_fw">Frameworks y librerías</h3><ul>
+        <li data-u="won"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angular/angular-original.svg" alt="" loading="lazy">Angular</li>
         <li data-u="won"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" loading="lazy">React</li>
         <li data-u="won"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" alt="" loading="lazy" class="inv">Next.js</li>
         <li data-u="won ti"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" loading="lazy">React Native</li>
-        <li data-u="ti civora"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" alt="" loading="lazy">Vue.js</li>
+        <li data-u="won ti civora"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" alt="" loading="lazy">Vue.js</li>
         <li data-u="won ti"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="" loading="lazy">Node.js</li>
         <li data-u="ti"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" alt="" loading="lazy">Laravel</li>
         <li data-u="ti civora"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/codeigniter/codeigniter-plain.svg" alt="" loading="lazy">CodeIgniter</li>
@@ -590,7 +589,6 @@
       "nav_projects": "Proyectos",
       "nav_skills": "Skills",
       "nav_contact": "Contacto",
-      "cv_btn": "Currículum ↗",
       "hero_title": "<span class=\"hi\">Hola, soy</span> <span class=\"l1\">Agustín</span> <span class=\"l2\">Farber</span>",
       "hero_sub": "Ingeniero en Sistemas de Información y Desarrollador Full Stack. Construyo productos web y móviles de punta a punta, desde la arquitectura hasta la experiencia final del usuario.",
       "cta_projects": "Ver proyectos",
@@ -700,7 +698,6 @@
       "nav_projects": "Projects",
       "nav_skills": "Skills",
       "nav_contact": "Contact",
-      "cv_btn": "Resume ↗",
       "hero_title": "<span class=\"hi\">Hi, I'm</span> <span class=\"l1\">Agustín</span> <span class=\"l2\">Farber</span>",
       "hero_sub": "Information Systems Engineer and Full Stack Developer. I build web and mobile products end to end, from architecture to the final user experience.",
       "cta_projects": "View projects",
@@ -830,12 +827,6 @@
     document.querySelectorAll('.carousel-dots button').forEach((dot, n) => {
       dot.setAttribute('aria-label', `${dict.carousel_goto} ${n + 1}`);
     });
-    const cvBtn = document.querySelector('.cv-btn');
-    if (lang === 'en'){
-      cvBtn.href = './assets/cv/CV_EN-Agustin_Farber.pdf';
-    } else {
-      cvBtn.href = './assets/cv/CV_ES-Agustin_Farber.pdf';
-    }
     localStorage.setItem('lang', lang);
     onLang();
   }
