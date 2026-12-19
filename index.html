@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Agustín Farber — Ingeniero en Sistemas | Desarrollador Full Stack</title>
 <link rel="icon" href="./favicon.png" type="image/png">
-<meta name="description" id="metaDesc" content="Portfolio de Agustín Farber, Ingeniero en Sistemas de Información y desarrollador Full Stack. Proyectos, experiencia y contacto.">
+<meta name="description" id="metaDesc" content="Portfolio de Agustín Farber, Ingeniero en Sistemas de Información y desarrollador Full Stack. Desarrollo, análisis funcional, datos y automatización.">
 <meta name="theme-color" content="#0B0A14">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agustin-farber.vercel.app/">
 <meta property="og:title" content="Agustín Farber — Ingeniero en Sistemas | Desarrollador Full Stack">
-<meta property="og:description" content="Portfolio de Agustín Farber, Ingeniero en Sistemas de Información y desarrollador Full Stack. Proyectos, experiencia y contacto.">
+<meta property="og:description" content="Portfolio de Agustín Farber, Ingeniero en Sistemas de Información y desarrollador Full Stack. Desarrollo, análisis funcional, datos y automatización.">
 <meta property="og:image" content="https://agustin-farber.vercel.app/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
@@ -330,7 +330,7 @@
     #contact{padding-bottom:48px;}
     footer{padding:17px 0;}
   }
-  @media (min-width:981px){.proj{top:calc(70px + var(--n)*14px);}}
+  @media (min-width:981px){.proj{position:relative;top:0;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);}.proj .shot{position:relative;}.proj .shot img{position:absolute;inset:0;}}
   @media (max-width:980px) and (min-width:701px){.about-grid,.edu-wrap{gap:36px;}.proj .shot{aspect-ratio:2/1;}}
   @media (max-width:700px){
     section{padding:60px 0;}
@@ -377,7 +377,7 @@
     <div class="wrap hero-grid">
       <div class="hero-txt">
         <h1 data-i18n-html="hero_title"><span class="hi">Hola, soy</span> <span class="l1">Agustín</span> <span class="l2">Farber</span></h1>
-        <p class="hero-sub" data-i18n="hero_sub">Ingeniero en Sistemas de Información y Desarrollador Full Stack. Construyo productos web y móviles de punta a punta, desde la arquitectura hasta la experiencia final del usuario.</p>
+        <p class="hero-sub" data-i18n="hero_sub">Ingeniero en Sistemas de Información y Desarrollador Full Stack. Construyo productos web y móviles, y también trabajo en análisis funcional, datos y automatización con IA.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#projects" data-i18n="cta_projects">Ver proyectos</a>
           <a class="btn btn-ghost" href="#contact" data-i18n="cta_talk">Hablemos</a>
@@ -389,12 +389,12 @@
 
   <section id="about">
     <div class="wrap">
-      <div class="head"><h2 class="split" data-i18n="about_title">Construyendo software con foco en resultados reales</h2><div class="shape" data-shape="tag" aria-hidden="true"></div></div>
+      <div class="head"><h2 class="split" data-i18n="about_title">De entender el problema a construir la solución</h2><div class="shape" data-shape="tag" aria-hidden="true"></div></div>
       <div class="about-grid">
         <div class="about-txt">
-          <p data-i18n-html="about_p1">Soy desarrollador <strong>Full Stack</strong> con más de 2 años de experiencia en desarrollo de software, combinando experiencia profesional y proyectos propios. Desarrollo aplicaciones web y móviles, incluyendo apps que controlan hardware por <strong>Bluetooth</strong>. Trabajé en remoto para una empresa de México, desarrollando para clientes de distintos países y participando en todo el ciclo de desarrollo.</p>
-          <p data-i18n-html="about_p2">Me adapto rápido a nuevos stacks, trabajo con metodologías ágiles y priorizo un código mantenible. Soy <strong>Ingeniero en Sistemas de Información</strong> por la UTN, lo que me da una mirada más amplia sobre procesos y arquitectura, además del código.</p>
-          <p data-i18n="about_p3">Busco seguir creciendo dentro de un equipo de desarrollo donde pueda aportar mi experiencia y asumir nuevos desafíos técnicos.</p>
+          <p data-i18n-html="about_p1">Soy <strong>Ingeniero en Sistemas de Información</strong> por la UTN y desarrollador <strong>Full Stack</strong>, con más de 2 años de experiencia en desarrollo de software. Hago aplicaciones web y móviles, incluyendo apps que controlan hardware por <strong>Bluetooth</strong>, y trabajé en remoto desde Argentina para clientes de distintos países.</p>
+          <p data-i18n-html="about_p2">Además de programar, hago <strong>análisis funcional</strong>: relevo requerimientos, escribo casos de uso e historias de usuario y modelo procesos de negocio (BPM). También trabajo con <strong>datos</strong>: tableros en Power BI, SQL, planillas avanzadas y reportes automatizados.</p>
+          <p data-i18n="about_p3">Trabajo con metodologías ágiles, me adapto rápido a nuevas tecnologías y uso a diario herramientas de inteligencia artificial como Claude Code.</p>
         </div>
         <ul class="facts">
           <li data-p style="--dx:60px"><span class="k" data-i18n="fact_edu">Formación</span><span class="v" data-i18n="fact_edu_v">Ingeniero en Sistemas de Información, UTN (2026)</span></li>
@@ -413,7 +413,7 @@
         <svg aria-hidden="true"></svg>
         <article class="job">
           <div class="job-h" data-p style="--dx:-50px"><img class="logo" src="./assets/logos-experiencia/logo-wontechgroup.jpg" alt=""><div><h3 data-i18n="exp4_role">Desarrollador de Software</h3><div class="co">Won Tech Group S.A.</div><div class="meta" data-i18n="exp4_loc">San Francisco, Córdoba · Presencial · Jornada completa</div><div class="date" data-i18n="exp4_date">Oct 2026 – Actualidad</div></div></div>
-          <div class="job-d" data-p style="--dx:70px"><p data-i18n="exp4_desc">Desarrollo apps web y móviles que controlan los equipos de la empresa por Bluetooth, además de sus sitios web. Asesoro técnicamente a clientes, elaboro documentación y participo en decisiones de producto y proveedores, y en el armado de hardware.</p><div class="stack"><span>TypeScript</span> <span>Angular</span> <span>React</span> <span>Vue.js</span> <span>Next.js</span> <span>Node.js</span> <span>PostgreSQL</span> <span>Docker</span> <span>AWS</span> <span>React Native</span></div></div>
+          <div class="job-d" data-p style="--dx:70px"><p data-i18n="exp4_desc">Desarrollo apps web y móviles que controlan los equipos de la empresa por Bluetooth, además de sus sitios web. Modelo procesos de negocio (BPM) y uso el ERP de la empresa. También doy soporte a clientes, participo en ventas, documentación y decisiones de producto y proveedores, y en el armado de hardware.</p><div class="stack"><span>TypeScript</span> <span>Angular</span> <span>React</span> <span>Vue.js</span> <span>Next.js</span> <span>Node.js</span> <span>PostgreSQL</span> <span>Docker</span> <span>AWS Lambda</span> <span>React Native</span></div></div>
         </article>
         <article class="job">
           <div class="job-h" data-p style="--dx:-50px"><img class="logo" src="./assets/logos-experiencia/logo-mcdonalds.jpg" alt=""><div><h3>General Crew</h3><div class="co">McDonald's</div><div class="meta" data-i18n="exp3_loc">Idaho Springs, Colorado · Presencial · Jornada completa</div><div class="date" data-i18n="exp3_date">Dic 2025 – Abr 2026</div></div></div>
@@ -421,11 +421,11 @@
         </article>
         <article class="job">
           <div class="job-h" data-p style="--dx:-50px"><img class="logo" src="./assets/logos-experiencia/logo-diariosports.jpg" alt=""><div><h3 data-i18n="exp2_role">Desarrollador Web</h3><div class="co">DiarioSports</div><div class="meta" data-i18n="exp2_loc">San Francisco, Córdoba · En remoto · Profesional independiente</div><div class="date" data-i18n="exp2_date">Dic 2024 – Dic 2025</div></div></div>
-          <div class="job-d" data-p style="--dx:70px"><p data-i18n="exp2_desc">Desarrollo, refactorización y optimización de funciones en WordPress, con mejoras de rendimiento y UX. Resolución de errores en frontend y backend, con control de versiones en Git.</p><div class="stack"><span>WordPress</span> <span>PHP</span> <span>JavaScript</span> <span>HTML</span> <span>CSS</span> <span>MySQL</span> <span>Git</span> <span>GitHub</span></div></div>
+          <div class="job-d" data-p style="--dx:70px"><p data-i18n="exp2_desc">Desarrollo y optimización de funciones en WordPress, con mejoras de rendimiento y UX. Limpieza de malware, corrección de vulnerabilidades y resolución de errores en frontend y backend.</p><div class="stack"><span>WordPress</span> <span>PHP</span> <span>JavaScript</span> <span>HTML</span> <span>CSS</span> <span>MySQL</span> <span>Git</span> <span>GitHub</span></div></div>
         </article>
         <article class="job">
           <div class="job-h" data-p style="--dx:-50px"><img class="logo" src="./assets/logos-experiencia/logo-tinegocios.jpg" alt=""><div><h3 data-i18n="exp1_role">Desarrollador Full Stack</h3><div class="co">TINegocios</div><div class="meta" data-i18n="exp1_loc">México · En remoto · Jornada parcial</div><div class="date" data-i18n="exp1_date">Jun 2024 – Jun 2025</div></div></div>
-          <div class="job-d" data-p style="--dx:70px"><p data-i18n="exp1_desc">Desarrollo de apps web y móviles para clientes internacionales, del análisis de requerimientos a la entrega y el seguimiento. Trabajo con Scrum y Jira, soporte técnico y acompañamiento a nuevos integrantes.</p><div class="stack"><span>PHP</span> <span>CodeIgniter</span> <span>Laravel</span> <span>JavaScript</span> <span>Vue</span> <span>Bootstrap</span> <span>Node.js</span> <span>React Native</span> <span>WordPress</span> <span>SQL</span> <span>Puppeteer</span> <span>Figma</span></div></div>
+          <div class="job-d" data-p style="--dx:70px"><p data-i18n="exp1_desc">Desarrollo de apps web y móviles para clientes internacionales, desde los casos de uso e historias de usuario hasta la entrega. Proyectos con SAP y Odoo, automatización de reportes que se hacían a mano, QA y UX/UI. Trabajo con Scrum y Jira, soporte técnico y participación en ventas.</p><div class="stack"><span>PHP</span> <span>CodeIgniter</span> <span>Laravel</span> <span>JavaScript</span> <span>Vue</span> <span>Bootstrap</span> <span>Node.js</span> <span>React Native</span> <span>WordPress</span> <span>SQL</span> <span>SAP</span> <span>Odoo</span> <span>Puppeteer</span> <span>Figma</span></div></div>
         </article>
       </div>
 
@@ -475,8 +475,8 @@
           <li data-i18n="alum_p2">En equipo de dos desarrollamos CIVORA, una plataforma web que centraliza ese proceso y lo ubica en el mapa. La construimos en 8 sprints con Scrum, validando cada avance con los responsables municipales en las Sprint Reviews.</li>
           <li data-i18n-html="alum_li1"><strong>Geolocalización:</strong> luminarias y reclamos sobre un mapa interactivo (Google Maps, con Mapbox como respaldo).</li>
           <li data-i18n-html="alum_li2"><strong>Hojas de ruta optimizadas:</strong> ordena las reparaciones por prioridad y cercanía y estima los tiempos de cada salida.</li>
-          <li data-i18n-html="alum_li3"><strong>Panel de indicadores y asistente:</strong> métricas del servicio para los supervisores y ayuda integrada para cada rol.</li>
-          <li data-i18n-html="alum_li4"><strong>Stack:</strong> backend en CodeIgniter 4 (PHP), frontend en Vue.js y Bootstrap 5, base de datos MySQL.</li>
+          <li data-i18n-html="alum_li3"><strong>Indicadores y asistente:</strong> panel de métricas para los supervisores, reportes y tableros en Power BI, y ayuda integrada para cada rol.</li>
+          <li data-i18n-html="alum_li4"><strong>Stack:</strong> backend en CodeIgniter 4 (PHP) con APIs documentadas en Postman, frontend en Vue.js y Bootstrap 5, base de datos MySQL.</li>
         </ul>
         <div>
           <!-- Para sumar capturas de CIVORA: agregar más .carousel-slide; los controles aparecen solos -->
@@ -486,14 +486,12 @@
             <button class="carousel-btn next" type="button" data-i18n-aria="carousel_next" aria-label="Imagen siguiente">›</button>
             <div class="carousel-dots"></div>
           </div>
-          <div class="stack"><span>CodeIgniter 4</span> <span>PHP</span> <span>Vue.js</span> <span>JavaScript</span> <span>HTML</span> <span>CSS</span> <span>Bootstrap 5</span> <span>MySQL</span> <span>Google Maps</span> <span>Mapbox</span></div>
+          <div class="stack"><span>CodeIgniter 4</span> <span>PHP</span> <span>Vue.js</span> <span>JavaScript</span> <span>HTML</span> <span>CSS</span> <span>Bootstrap 5</span> <span>MySQL</span> <span>Google Maps</span> <span>Mapbox</span> <span>Power BI</span> <span>Postman</span></div>
         </div>
       </div>
 
       <div class="stackp">
         <article class="proj" style="--n:0"><div class="shot"><img src="./assets/img/mesa/01.jpg" loading="lazy" alt="Mesa de Show"></div><div class="pi"><h3>Mesa de Show</h3><div class="meta" data-i18n="mesa_tag">React</div><p class="d" data-i18n="mesa_desc">Aplicación web para armar el set de un recital antes de subir al escenario. Ordenás los temas, la app suma el tiempo del venue, marca los saltos largos de tonalidad y dibuja la curva de energía.</p><div class="stack"><span>React</span> <span>JavaScript</span></div><a class="link" href="https://mesa-de-show-agustin-farber.vercel.app/" target="_blank" rel="noopener" data-i18n="cald_link">Sitio en producción ↗</a></div></article>
-        <article class="proj" style="--n:1"><div class="shot"><img src="./assets/img/pedido/01.jpg" loading="lazy" alt="Simulador de Pedido — El Caldero Chorreante"></div><div class="pi"><h3>Simulador de Pedido — El Caldero Chorreante</h3><div class="meta" data-i18n="pedido_tag">Proyecto final · JavaScript</div><p class="d" data-i18n="pedido_desc">Simulador de pedido para un café-librería ficticio. Es la entrega final de JavaScript en Coderhouse: ver la carta, elegir productos, modificar cantidades, calcular el total y confirmar el pedido.</p><div class="stack"><span>JavaScript</span> <span>HTML</span> <span>CSS</span></div><a class="link" href="https://simulador-pedido-el-caldero-chorreante-agustin-farber.vercel.app/" target="_blank" rel="noopener" data-i18n="cald_link">Sitio en producción ↗</a></div></article>
-        <article class="proj" style="--n:2"><div class="shot"><img src="./assets/img/caldero/01-hero.jpg" loading="lazy" alt="El Caldero Chorreante"></div><div class="pi"><h3>El Caldero Chorreante</h3><div class="meta" data-i18n="cald_tag">Proyecto final · Coderhouse</div><p class="d" data-i18n="cald_desc">Sitio web de un café-librería mágico ficticio inspirado en Harry Potter: carta, agenda de eventos, sección institucional y contacto. Proyecto final del curso de Desarrollo Web.</p><div class="stack"><span>HTML</span> <span>SCSS</span> <span>CSS</span> <span>Vercel</span></div><a class="link" href="https://sitio-estatico-el-caldero-chorreante-agustin-farber.vercel.app/" target="_blank" rel="noopener" data-i18n="cald_link">Sitio en producción ↗</a></div></article>
       </div>
     </div>
   </section>
@@ -512,11 +510,15 @@
         <li data-u="diario ti civora"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="" loading="lazy">JavaScript</li>
         <li data-u="won"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="" loading="lazy">TypeScript</li>
         <li data-u="diario ti civora"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="" loading="lazy">PHP</li>
-        <li data-u=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="" loading="lazy">Python</li>
         <li data-u="ti"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2373C2FB%22%20stroke-width%3D%221.8%22%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%225.5%22%20rx%3D%228%22%20ry%3D%223%22%2F%3E%3Cpath%20d%3D%22M4%205.5v13c0%201.7%203.6%203%208%203s8-1.3%208-3v-13M4%2012c0%201.7%203.6%203%208%203s8-1.3%208-3%22%2F%3E%3C%2Fsvg%3E" alt="" loading="lazy">SQL</li>
+        <li data-u=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="" loading="lazy">Python</li>
+        <li data-u=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="" loading="lazy">Java</li>
+        <li data-u=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="" loading="lazy">C#</li>
+        <li data-u=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg" alt="" loading="lazy">Kotlin</li>
+        <li data-u=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg" alt="" loading="lazy">Go</li>
+        <li data-u=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="" loading="lazy">C++</li>
         <li data-u="diario civora"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="" loading="lazy">HTML</li>
         <li data-u="diario civora"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="" loading="lazy">CSS</li>
-        <li data-u=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="" loading="lazy">C++</li>
       </ul></div>
       <div class="sk-row"><h3 data-i18n="skills_fw">Frameworks y librerías</h3><ul>
         <li data-u="won"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angular/angular-original.svg" alt="" loading="lazy">Angular</li>
@@ -525,6 +527,7 @@
         <li data-u="won ti"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" loading="lazy">React Native</li>
         <li data-u="won ti civora"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" alt="" loading="lazy">Vue.js</li>
         <li data-u="won ti"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="" loading="lazy">Node.js</li>
+        <li data-u=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dotnetcore/dotnetcore-original.svg" alt="" loading="lazy">.NET</li>
         <li data-u="ti"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" alt="" loading="lazy">Laravel</li>
         <li data-u="ti civora"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/codeigniter/codeigniter-plain.svg" alt="" loading="lazy">CodeIgniter</li>
         <li data-u="diario ti"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/wordpress/wordpress-plain.svg" alt="" loading="lazy" class="inv">WordPress</li>
@@ -532,27 +535,46 @@
         <li data-u="ti civora"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="" loading="lazy">Bootstrap</li>
         <li data-u=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg" alt="" loading="lazy">Vite</li>
       </ul></div>
-      <div class="sk-row"><h3 data-i18n="skills_db">Bases de datos</h3><ul>
+      <div class="sk-row"><h3 data-i18n="skills_db">Bases de datos y nube</h3><ul>
         <li data-u="diario civora"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="" loading="lazy" class="lit">MySQL</li>
         <li data-u="won"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="" loading="lazy">PostgreSQL</li>
+        <li data-u=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-original.svg" alt="" loading="lazy">SQL Server</li>
         <li data-u=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" alt="" loading="lazy">Firebase</li>
+        <li data-u="won"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original.svg" alt="" loading="lazy" class="inv">AWS Lambda</li>
+        <li data-u="won"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="" loading="lazy">Docker</li>
       </ul></div>
-      <div class="sk-row"><h3 data-i18n="skills_api">APIs y mapas</h3><ul>
-        <li data-u="civora"><img src="https://cdn.simpleicons.org/googlemaps/4285F4" alt="" loading="lazy">Google Maps</li>
-        <li data-u="civora"><img src="https://cdn.simpleicons.org/mapbox/FFFFFF" alt="" loading="lazy" class="white">Mapbox</li>
+      <div class="sk-row"><h3 data-i18n="skills_data">Datos y gestión</h3><ul>
+        <li data-u="civora"><img src="https://cdn.jsdelivr.net/gh/vscode-icons/vscode-icons/icons/file_type_powerbi.svg" alt="" loading="lazy">Power BI</li>
+        <li data-u=""><img src="https://cdn.jsdelivr.net/gh/vscode-icons/vscode-icons/icons/file_type_excel.svg" alt="" loading="lazy">Excel</li>
+        <li data-u="ti"><img src="https://cdn.simpleicons.org/googlesheets/34A853" alt="" loading="lazy">Google Sheets</li>
+        <li data-u="ti"><img src="https://cdn.simpleicons.org/sap/0FAAFF" alt="" loading="lazy">SAP</li>
+        <li data-u="ti"><img src="https://cdn.simpleicons.org/odoo/A24689" alt="" loading="lazy">Odoo</li>
+        <li data-u="won"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23F4569B%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%205h6v5H3zM15%2014h6v5h-6zM9%207.5h9V14%22%2F%3E%3C%2Fsvg%3E" alt="" loading="lazy">BPM</li>
+      </ul></div>
+      <div class="sk-row"><h3 data-i18n="skills_qa">Testing y CI/CD</h3><ul>
+        <li data-u=""><img src="https://cdn.simpleicons.org/cypress/69D3A7" alt="" loading="lazy">Cypress</li>
+        <li data-u=""><img src="https://cdn.jsdelivr.net/gh/vscode-icons/vscode-icons/icons/file_type_phpunit.svg" alt="" loading="lazy">PHPUnit</li>
+        <li data-u=""><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%238A85F0%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2012l5%205L20%206%22%2F%3E%3C%2Fsvg%3E" alt="" loading="lazy">xUnit</li>
+        <li data-u="civora"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" alt="" loading="lazy">Postman</li>
+        <li data-u="ti"><img src="https://cdn.simpleicons.org/puppeteer/40B5A4" alt="" loading="lazy">Puppeteer</li>
+        <li data-u=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/githubactions/githubactions-original.svg" alt="" loading="lazy">GitHub Actions</li>
+        <li data-u=""><img src="https://cdn.simpleicons.org/datadog/8A5CF6" alt="" loading="lazy">Datadog</li>
+      </ul></div>
+      <div class="sk-row"><h3 data-i18n="skills_ai">Inteligencia artificial</h3><ul>
+        <li data-u=""><img src="https://cdn.simpleicons.org/claude/D97757" alt="" loading="lazy">Claude</li>
+        <li data-u=""><img src="https://cdn.simpleicons.org/claudecode/D97757" alt="" loading="lazy">Claude Code</li>
+        <li data-u=""><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2319A37F%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%205h16v11h-8l-5%204v-4H4z%22%2F%3E%3C%2Fsvg%3E" alt="" loading="lazy">ChatGPT</li>
+        <li data-u=""><img src="https://cdn.simpleicons.org/githubcopilot/FFFFFF" alt="" loading="lazy" class="white">GitHub Copilot</li>
       </ul></div>
       <div class="sk-row"><h3 data-i18n="skills_tools">Herramientas</h3><ul>
-        <li data-u="won"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="" loading="lazy">Docker</li>
-        <li data-u="won"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original.svg" alt="" loading="lazy" class="inv">AWS</li>
         <li data-u="diario"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="" loading="lazy">Git</li>
         <li data-u="diario"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="" loading="lazy" class="inv">GitHub</li>
-        <li data-u="ti"><img src="https://cdn.simpleicons.org/puppeteer/40B5A4" alt="" loading="lazy">Puppeteer</li>
         <li data-u="ti"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg" alt="" loading="lazy">Jira</li>
-        <li data-u="ti"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="" loading="lazy">Figma</li>
-        <li data-u=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" alt="" loading="lazy">Postman</li>
-        <li data-u=""><img src="https://cdn.jsdelivr.net/gh/vscode-icons/vscode-icons/icons/file_type_excel.svg" alt="" loading="lazy">Excel</li>
         <li data-u=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/trello/trello-plain.svg" alt="" loading="lazy">Trello</li>
         <li data-u=""><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/slack/slack-original.svg" alt="" loading="lazy">Slack</li>
+        <li data-u="ti"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="" loading="lazy">Figma</li>
+        <li data-u="civora"><img src="https://cdn.simpleicons.org/googlemaps/4285F4" alt="" loading="lazy">Google Maps</li>
+        <li data-u="civora"><img src="https://cdn.simpleicons.org/mapbox/FFFFFF" alt="" loading="lazy" class="white">Mapbox</li>
       </ul></div>
     </div>
   </section>
@@ -560,7 +582,7 @@
   <section id="contact">
     <div class="wrap">
       <div class="head"><h2 class="split" data-i18n="contact_title">Hablemos</h2><div class="shape" data-shape="pointer" aria-hidden="true"></div></div>
-      <p data-i18n="contact_p">Estoy buscando nuevos desafíos y disponible para nuevas oportunidades. Si tenés un proyecto en mente, escribime.</p>
+      <p data-i18n="contact_p">¿Tenés un proyecto o una propuesta? Escribime.</p>
       <div class="mail" data-p style="--dx:-80px">
         <a href="mailto:agustinfarber.ing@gmail.com">agustinfarber.ing@gmail.com</a>
         <button class="btn btn-ghost btn-s" id="copyMail" type="button" data-i18n="copy">Copiar</button>
@@ -579,7 +601,7 @@
   const I18N = {
     "es": {
       "page_title": "Agustín Farber — Ingeniero en Sistemas | Desarrollador Full Stack",
-      "page_desc": "Portfolio de Agustín Farber, Ingeniero en Sistemas de Información y desarrollador Full Stack. Proyectos, experiencia y contacto.",
+      "page_desc": "Portfolio de Agustín Farber, Ingeniero en Sistemas de Información y desarrollador Full Stack. Desarrollo, análisis funcional, datos y automatización.",
       "brand_aria": "Inicio",
       "lang_aria": "Cambiar idioma",
       "menu_aria": "Abrir menú",
@@ -590,13 +612,13 @@
       "nav_skills": "Skills",
       "nav_contact": "Contacto",
       "hero_title": "<span class=\"hi\">Hola, soy</span> <span class=\"l1\">Agustín</span> <span class=\"l2\">Farber</span>",
-      "hero_sub": "Ingeniero en Sistemas de Información y Desarrollador Full Stack. Construyo productos web y móviles de punta a punta, desde la arquitectura hasta la experiencia final del usuario.",
+      "hero_sub": "Ingeniero en Sistemas de Información y Desarrollador Full Stack. Construyo productos web y móviles, y también trabajo en análisis funcional, datos y automatización con IA.",
       "cta_projects": "Ver proyectos",
       "cta_talk": "Hablemos",
-      "about_title": "Construyendo software con foco en resultados reales",
-      "about_p1": "Soy desarrollador <strong>Full Stack</strong> con más de 2 años de experiencia en desarrollo de software, combinando experiencia profesional y proyectos propios. Desarrollo aplicaciones web y móviles, incluyendo apps que controlan hardware por <strong>Bluetooth</strong>. Trabajé en remoto para una empresa de México, desarrollando para clientes de distintos países y participando en todo el ciclo de desarrollo.",
-      "about_p2": "Me adapto rápido a nuevos stacks, trabajo con metodologías ágiles y priorizo un código mantenible. Soy <strong>Ingeniero en Sistemas de Información</strong> por la UTN, lo que me da una mirada más amplia sobre procesos y arquitectura, además del código.",
-      "about_p3": "Busco seguir creciendo dentro de un equipo de desarrollo donde pueda aportar mi experiencia y asumir nuevos desafíos técnicos.",
+      "about_title": "De entender el problema a construir la solución",
+      "about_p1": "Soy <strong>Ingeniero en Sistemas de Información</strong> por la UTN y desarrollador <strong>Full Stack</strong>, con más de 2 años de experiencia en desarrollo de software. Hago aplicaciones web y móviles, incluyendo apps que controlan hardware por <strong>Bluetooth</strong>, y trabajé en remoto desde Argentina para clientes de distintos países.",
+      "about_p2": "Además de programar, hago <strong>análisis funcional</strong>: relevo requerimientos, escribo casos de uso e historias de usuario y modelo procesos de negocio (BPM). También trabajo con <strong>datos</strong>: tableros en Power BI, SQL, planillas avanzadas y reportes automatizados.",
+      "about_p3": "Trabajo con metodologías ágiles, me adapto rápido a nuevas tecnologías y uso a diario herramientas de inteligencia artificial como Claude Code.",
       "fact_edu": "Formación",
       "fact_edu_v": "Ingeniero en Sistemas de Información, UTN (2026)",
       "fact_lang": "Idiomas",
@@ -607,9 +629,9 @@
       "exp1_role": "Desarrollador Full Stack",
       "exp1_loc": "México · En remoto · Jornada parcial",
       "exp2_loc": "San Francisco, Córdoba · En remoto · Profesional independiente",
-      "exp1_desc": "Desarrollo de apps web y móviles para clientes internacionales, del análisis de requerimientos a la entrega y el seguimiento. Trabajo con Scrum y Jira, soporte técnico y acompañamiento a nuevos integrantes.",
+      "exp1_desc": "Desarrollo de apps web y móviles para clientes internacionales, desde los casos de uso e historias de usuario hasta la entrega. Proyectos con SAP y Odoo, automatización de reportes que se hacían a mano, QA y UX/UI. Trabajo con Scrum y Jira, soporte técnico y participación en ventas.",
       "exp2_role": "Desarrollador Web",
-      "exp2_desc": "Desarrollo, refactorización y optimización de funciones en WordPress, con mejoras de rendimiento y UX. Resolución de errores en frontend y backend, con control de versiones en Git.",
+      "exp2_desc": "Desarrollo y optimización de funciones en WordPress, con mejoras de rendimiento y UX. Limpieza de malware, corrección de vulnerabilidades y resolución de errores en frontend y backend.",
       "exp3_loc": "Idaho Springs, Colorado · Presencial · Jornada completa",
       "exp3_desc": "Atención al cliente en un entorno 100% en inglés, dentro de un equipo multicultural — organización, rapidez y resolución bajo presión.",
       "exp4_date": "Oct 2026 – Actualidad",
@@ -618,7 +640,7 @@
       "exp1_date": "Jun 2024 – Jun 2025",
       "exp4_role": "Desarrollador de Software",
       "exp4_loc": "San Francisco, Córdoba · Presencial · Jornada completa",
-      "exp4_desc": "Desarrollo apps web y móviles que controlan los equipos de la empresa por Bluetooth, además de sus sitios web. Asesoro técnicamente a clientes, elaboro documentación y participo en decisiones de producto y proveedores, y en el armado de hardware.",
+      "exp4_desc": "Desarrollo apps web y móviles que controlan los equipos de la empresa por Bluetooth, además de sus sitios web. Modelo procesos de negocio (BPM) y uso el ERP de la empresa. También doy soporte a clientes, participo en ventas, documentación y decisiones de producto y proveedores, y en el armado de hardware.",
       "proj_title": "Proyectos",
       "carousel_prev": "Imagen anterior",
       "carousel_next": "Imagen siguiente",
@@ -630,10 +652,8 @@
       "alum_p2": "En equipo de dos desarrollamos CIVORA, una plataforma web que centraliza ese proceso y lo ubica en el mapa. La construimos en 8 sprints con Scrum, validando cada avance con los responsables municipales en las Sprint Reviews.",
       "alum_li1": "<strong>Geolocalización:</strong> luminarias y reclamos sobre un mapa interactivo (Google Maps, con Mapbox como respaldo).",
       "alum_li2": "<strong>Hojas de ruta optimizadas:</strong> ordena las reparaciones por prioridad y cercanía y estima los tiempos de cada salida.",
-      "alum_li3": "<strong>Panel de indicadores y asistente:</strong> métricas del servicio para los supervisores y ayuda integrada para cada rol.",
-      "alum_li4": "<strong>Stack:</strong> backend en CodeIgniter 4 (PHP), frontend en Vue.js y Bootstrap 5, base de datos MySQL.",
-      "cald_tag": "Proyecto final · Coderhouse",
-      "cald_desc": "Sitio web de un café-librería mágico ficticio inspirado en Harry Potter: carta, agenda de eventos, sección institucional y contacto. Proyecto final del curso de Desarrollo Web.",
+      "alum_li3": "<strong>Indicadores y asistente:</strong> panel de métricas para los supervisores, reportes y tableros en Power BI, y ayuda integrada para cada rol.",
+      "alum_li4": "<strong>Stack:</strong> backend en CodeIgniter 4 (PHP) con APIs documentadas en Postman, frontend en Vue.js y Bootstrap 5, base de datos MySQL.",
       "edu_title": "Formación",
       "edu1_role": "Bachiller en Economía y Administración",
       "edu1_co": "E.E.S. Orientada Particular Incorporada N.º 8095",
@@ -649,19 +669,19 @@
       "cert6_title": "Desarrollo Web",
       "cert7_when": "oct. 2026",
       "cert7_title": "JavaScript",
-      "pedido_tag": "Proyecto final · JavaScript",
-      "pedido_desc": "Simulador de pedido para un café-librería ficticio. Es la entrega final de JavaScript en Coderhouse: ver la carta, elegir productos, modificar cantidades, calcular el total y confirmar el pedido.",
       "mesa_tag": "React",
       "mesa_desc": "Aplicación web para armar el set de un recital antes de subir al escenario. Ordenás los temas, la app suma el tiempo del venue, marca los saltos largos de tonalidad y dibuja la curva de energía.",
       "cald_link": "Sitio en producción ↗",
       "skills_title": "Tecnologías y herramientas",
       "skills_lang": "Lenguajes",
       "skills_fw": "Frameworks y librerías",
-      "skills_api": "APIs y mapas",
-      "skills_db": "Bases de datos",
+      "skills_db": "Bases de datos y nube",
+      "skills_data": "Datos y gestión",
+      "skills_qa": "Testing y CI/CD",
+      "skills_ai": "Inteligencia artificial",
       "skills_tools": "Herramientas",
       "contact_title": "Hablemos",
-      "contact_p": "Estoy buscando nuevos desafíos y disponible para nuevas oportunidades. Si tenés un proyecto en mente, escribime.",
+      "contact_p": "¿Tenés un proyecto o una propuesta? Escribime.",
       "contact_phone": "Teléfono",
       "footer_copy": "© 2026 Agustín Farber — Todos los derechos reservados.",
       "photo_alt": "Agustín Farber, sonriendo y de camisa clara, durante una presentación",
@@ -688,7 +708,7 @@
     },
     "en": {
       "page_title": "Agustín Farber — Information Systems Engineer | Full Stack Developer",
-      "page_desc": "Portfolio of Agustín Farber, Information Systems Engineer and Full Stack developer. Projects, experience, and contact.",
+      "page_desc": "Portfolio of Agustín Farber, Information Systems Engineer and Full Stack developer. Development, functional analysis, data and automation.",
       "brand_aria": "Home",
       "lang_aria": "Change language",
       "menu_aria": "Open menu",
@@ -699,13 +719,13 @@
       "nav_skills": "Skills",
       "nav_contact": "Contact",
       "hero_title": "<span class=\"hi\">Hi, I'm</span> <span class=\"l1\">Agustín</span> <span class=\"l2\">Farber</span>",
-      "hero_sub": "Information Systems Engineer and Full Stack Developer. I build web and mobile products end to end, from architecture to the final user experience.",
+      "hero_sub": "Information Systems Engineer and Full Stack Developer. I build web and mobile products, and I also work on functional analysis, data and automation with AI.",
       "cta_projects": "View projects",
       "cta_talk": "Let's talk",
-      "about_title": "Building software focused on real results",
-      "about_p1": "I'm a <strong>Full Stack</strong> developer with over 2 years of experience in software development, combining professional experience and personal projects. I build web and mobile applications, including apps that control hardware via <strong>Bluetooth</strong>. I have worked remotely for a company based in Mexico, building for clients from different countries and contributing across the full development lifecycle.",
-      "about_p2": "I adapt quickly to new stacks, work with Agile methodologies and prioritize maintainable code. I'm an <strong>Information Systems Engineer</strong> from UTN, which gives me a broader view of processes and architecture, beyond the code.",
-      "about_p3": "I'm looking to keep growing inside a development team where I can contribute my experience and take on new technical challenges.",
+      "about_title": "From understanding the problem to building the solution",
+      "about_p1": "I'm an <strong>Information Systems Engineer</strong> from UTN and a <strong>Full Stack</strong> developer with over 2 years of experience in software development. I build web and mobile applications, including apps that control hardware via <strong>Bluetooth</strong>, and I have worked remotely from Argentina for clients in different countries.",
+      "about_p2": "Beyond coding, I do <strong>functional analysis</strong>: I gather requirements, write use cases and user stories, and model business processes (BPM). I also work with <strong>data</strong>: Power BI dashboards, SQL, advanced spreadsheets and automated reports.",
+      "about_p3": "I work with Agile methodologies, adapt quickly to new technologies and use artificial intelligence tools such as Claude Code every day.",
       "fact_edu": "Education",
       "fact_edu_v": "Information Systems Engineer, UTN (2026)",
       "fact_lang": "Languages",
@@ -716,9 +736,9 @@
       "exp1_role": "Full Stack Developer",
       "exp1_loc": "Mexico · Remote · Part-time",
       "exp2_loc": "San Francisco, Córdoba · Remote · Self-employed",
-      "exp1_desc": "Built web and mobile apps for international clients, from requirements analysis to delivery and follow-up. Worked with Scrum and Jira, provided technical support and helped onboard new team members.",
+      "exp1_desc": "Built web and mobile apps for international clients, from use cases and user stories to delivery. Worked on projects with SAP and Odoo, automated reports that used to be done by hand, and handled QA and UX/UI. Worked with Scrum and Jira, provided technical support and took part in sales.",
       "exp2_role": "Web Developer",
-      "exp2_desc": "Developed, refactored and optimized WordPress features, improving performance and UX. Fixed frontend and backend issues, managing changes with Git version control.",
+      "exp2_desc": "Developed and optimized WordPress features, improving performance and UX. Removed malware, fixed vulnerabilities and resolved frontend and backend issues.",
       "exp3_loc": "Idaho Springs, Colorado · On-site · Full-time",
       "exp3_desc": "Customer service in a fully English-speaking environment, within a multicultural team — organization, speed, and problem-solving under pressure.",
       "exp4_date": "Oct 2026 – Present",
@@ -727,7 +747,7 @@
       "exp1_date": "Jun 2024 – Jun 2025",
       "exp4_role": "Software Developer",
       "exp4_loc": "San Francisco, Córdoba · On-site · Full-time",
-      "exp4_desc": "I develop web and mobile apps that control the company's devices via Bluetooth, plus its websites. I provide technical guidance to clients, write documentation, take part in product and supplier decisions, and support hardware assembly.",
+      "exp4_desc": "I develop web and mobile apps that control the company's devices via Bluetooth, plus its websites. I model business processes (BPM) and use the company's ERP. I also support clients and take part in sales, documentation, product and supplier decisions, and hardware assembly.",
       "proj_title": "Projects",
       "carousel_prev": "Previous image",
       "carousel_next": "Next image",
@@ -739,10 +759,8 @@
       "alum_p2": "As a two-person team we built CIVORA, a web platform that centralizes that process and places it on a map. We built it over 8 Scrum sprints, validating every increment with municipal stakeholders at each Sprint Review.",
       "alum_li1": "<strong>Geolocation:</strong> streetlights and complaints on an interactive map (Google Maps, with Mapbox as fallback).",
       "alum_li2": "<strong>Optimized repair routes:</strong> orders repairs by priority and proximity and estimates each trip's time.",
-      "alum_li3": "<strong>Metrics dashboard and assistant:</strong> service metrics for supervisors and built-in help for each role.",
-      "alum_li4": "<strong>Stack:</strong> CodeIgniter 4 (PHP) backend, Vue.js and Bootstrap 5 frontend, MySQL database.",
-      "cald_tag": "Final project · Coderhouse",
-      "cald_desc": "Website for a fictional magic café-bookstore inspired by Harry Potter: menu, events calendar, about section, and contact. Final project for the Web Development course.",
+      "alum_li3": "<strong>Metrics and assistant:</strong> metrics panel for supervisors, Power BI reports and dashboards, and built-in help for each role.",
+      "alum_li4": "<strong>Stack:</strong> CodeIgniter 4 (PHP) backend with APIs documented in Postman, Vue.js and Bootstrap 5 frontend, MySQL database.",
       "edu_title": "Education",
       "edu1_role": "High school diploma in Economics and Administration",
       "edu1_co": "E.E.S. Orientada Particular Incorporada N.º 8095",
@@ -758,19 +776,19 @@
       "cert6_title": "Web Development",
       "cert7_when": "Oct 2026",
       "cert7_title": "JavaScript",
-      "pedido_tag": "Final project · JavaScript",
-      "pedido_desc": "Order simulator for a fictional café-bookstore. Final JavaScript project at Coderhouse: browse the menu, pick products, change quantities, calculate the total, and confirm the order.",
       "mesa_tag": "React",
       "mesa_desc": "Web app for building a concert setlist before going on stage. It orders the songs, adds up the venue time, flags long key changes, and draws the energy curve.",
       "cald_link": "Live site ↗",
       "skills_title": "Technologies and tools",
       "skills_lang": "Languages",
       "skills_fw": "Frameworks and libraries",
-      "skills_api": "APIs and maps",
-      "skills_db": "Databases",
+      "skills_db": "Databases and cloud",
+      "skills_data": "Data and business systems",
+      "skills_qa": "Testing and CI/CD",
+      "skills_ai": "Artificial intelligence",
       "skills_tools": "Tools",
       "contact_title": "Let's talk",
-      "contact_p": "I'm looking for new challenges and open to new opportunities. If you have a project in mind, get in touch.",
+      "contact_p": "Have a project or a proposal? Get in touch.",
       "contact_phone": "Phone",
       "footer_copy": "© 2026 Agustín Farber — All rights reserved.",
       "photo_alt": "Agustín Farber, smiling in a light shirt, during a presentation",
